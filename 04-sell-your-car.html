@@ -299,14 +299,14 @@ body.lock{overflow:hidden}
 .car-card:active{transform:translateY(-1px) scale(.99)}
 .car-card:hover .photo img{transform:scale(1.045)}
 .cc-media{position:relative}
-.cc-media .badge{position:absolute;left:12px;top:12px;z-index:2}
+.cc-flags{position:absolute;left:12px;top:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 60px)}.cc-flags .badge{position:static}.cc-flag-discount{background:var(--accent);color:var(--on-accent)}.cc-flag-negotiable{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
 .cc-media .badge.cc-count{left:auto;top:auto;right:12px;bottom:12px}
 .cc-body{display:flex;flex-direction:column;gap:12px;padding:16px;flex:1}
 .cc-title{font-size:18px;line-height:24px;font-weight:700;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .cc-var{font-size:14px;line-height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;line-height:18px;color:var(--muted);list-style:none;margin:0;padding:0}
 .cc-specs li{display:inline-flex;align-items:center;gap:6px}
-.price{font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.015em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.price{font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.015em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.price-old{color:var(--muted);font-size:14px;font-weight:500;text-decoration:line-through}
 .cc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;margin-top:auto;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .cc-foot span{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .cc-cta{color:var(--ink);font-weight:600}
@@ -590,7 +590,7 @@ const PH = {
    Prices, specifications, registration and inspection data are samples.
    --------------------------------------------------------------------- */
 const CARS = [
-  {id:'hyundai-creta-sxo-2021',brand:'Hyundai',model:'Creta',variant:'SX(O) 1.5 CRDi AT',year:2021,price:1575000,km:38500,fuel:'Diesel',trans:'Automatic',owners:1,city:'Mumbai',body:'SUV',badge:'Great price',pop:96,added:2,featured:true,colour:'Titan Grey',rto:'MH-02',
+  {id:'hyundai-creta-sxo-2021',brand:'Hyundai',model:'Creta',variant:'SX(O) 1.5 CRDi AT',year:2021,price:1575000,km:38500,fuel:'Diesel',trans:'Automatic',owners:1,city:'Mumbai',body:'SUV',badge:'Great price',pop:96,added:2,featured:true,discountPercent:10,negotiable:true,colour:'Titan Grey',rto:'MH-02',
    eng:'1493 cc, 4-cylinder turbo-diesel',power:'114 bhp @ 4000 rpm',torque:'250 Nm @ 1500–2750 rpm',mileage:'18.5 km/l',seats:5,tank:'50 litres',gears:'6-speed torque-converter automatic',drive:'Front-wheel drive',boot:'433 litres',ground:'190 mm',
    imgs:[['creta_f','Exterior'],['creta_r','Exterior'],['creta_i','Interior']],
    feats:['Panoramic sunroof','Ventilated front seats','10.25-inch touchscreen','Premium sound system','Wireless phone charger','Six airbags','Rear disc brakes','Connected-car features']},
@@ -704,6 +704,7 @@ function lakh(n) {
   if (n >= 1e7) return '₹' + (n / 1e7).toFixed(2) + ' Crore';
   return '₹' + (n / 1e5).toFixed(2) + ' Lakh';
 }
+const salePrice = c => c.discountPercent ? Math.round(c.price * (100 - c.discountPercent) / 100) : c.price;
 const kms = n => Math.round(n).toLocaleString('en-IN') + ' km';
 const ordinal = n => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
 const carName = c => c.brand + ' ' + c.model;
@@ -989,14 +990,14 @@ function carCard(c) {
     : unavailable('Vehicle photograph unavailable', 'ar-43');
   return '<a href="#/car/' + c.id + '" class="car-card reveal">' +
     '<div class="cc-media">' + media +
-      '<span class="badge">' + icon(BADGE_ICON[c.badge] || 'tag', '', 14) + esc(c.badge) + '</span>' +
+      '<div class="cc-flags"><span class="badge">' + icon(BADGE_ICON[c.badge] || 'tag', '', 14) + esc(c.badge) + '</span>' + (c.discountPercent ? '<span class="badge cc-flag-discount">' + c.discountPercent + '% OFF</span>' : '') + (c.negotiable ? '<span class="badge cc-flag-negotiable">Negotiable</span>' : '') + '</div>' +
       (c.imgs.length ? '<span class="badge cc-count">' + icon('camera', '', 14) + c.imgs.length + '<span class="sr-only"> photos</span></span>' : '') +
     '</div>' +
     '<div class="cc-body">' +
       '<div><div class="flex items-start justify-between gap-3"><h3 class="cc-title">' + esc(carName(c)) + '</h3><span class="tag tnum" style="flex:none">' + c.year + '</span></div>' +
       '<p class="cc-var">' + esc(c.variant) + '</p></div>' +
       '<ul class="cc-specs"><li>' + icon('gauge', '', 16) + '<span class="tnum">' + kms(c.km) + '</span></li><li>' + icon('fuel', '', 16) + c.fuel + '</li><li>' + icon('gear', '', 16) + c.trans + '</li></ul>' +
-      '<div><div class="price">' + lakh(c.price) + '</div><div class="t-small muted tnum">EMI from ' + inr(quickEmi(c.price)) + '/month*</div></div>' +
+      '<div><div class="price">' + lakh(salePrice(c)) + '</div>' + (c.discountPercent ? '<div class="t-small muted tnum"><span class="price-old">' + lakh(c.price) + '</span> original price</div>' : '') + '<div class="t-small muted tnum">EMI from ' + inr(quickEmi(salePrice(c))) + '/month*</div></div>' +
       '<div class="cc-foot"><span>' + icon('pin', '', 16) + '<span class="truncate">' + esc(c.city) + '</span></span><span class="cc-cta">View details ' + icon('arrowR', '', 16) + '</span></div>' +
     '</div></a>';
 }
@@ -1330,7 +1331,7 @@ function matches(c, f) {
   }
   if (f.brands.length && !f.brands.includes(c.brand)) return false;
   if (f.model && c.model !== f.model) return false;
-  if (c.price < f.pmin * 1e5 || (f.pmax < 40 && c.price > f.pmax * 1e5)) return false;
+  if (salePrice(c) < f.pmin * 1e5 || (f.pmax < 40 && salePrice(c) > f.pmax * 1e5)) return false;
   if (f.fuel.length && !f.fuel.includes(c.fuel)) return false;
   if (f.trans.length && !f.trans.includes(c.trans)) return false;
   if (f.km < 100000 && c.km > f.km) return false;
@@ -1342,8 +1343,8 @@ function matches(c, f) {
 }
 function sortList(list) {
   const l = list.slice();
-  if (SORT === 'plh') l.sort((a, b) => a.price - b.price);
-  else if (SORT === 'phl') l.sort((a, b) => b.price - a.price);
+  if (SORT === 'plh') l.sort((a, b) => salePrice(a) - salePrice(b));
+  else if (SORT === 'phl') l.sort((a, b) => salePrice(b) - salePrice(a));
   else if (SORT === 'new') l.sort((a, b) => a.added - b.added || b.year - a.year);
   else l.sort((a, b) => b.pop - a.pop);
   return l;
@@ -1709,22 +1710,22 @@ ROUTES.car = {
     const counts = Object.keys(INSP_STATES).map(k => [k, insp.filter(x => x.s === k).length]);
     const interior = c.imgs.find(x => x[1] === 'Interior');
     const exterior = c.imgs.find(x => x[1] === 'Exterior');
-    const similar = CARS.filter(x => x.id !== c.id && (x.body === c.body || Math.abs(x.price - c.price) < 400000)).sort((a, b) => Math.abs(a.price - c.price) - Math.abs(b.price - c.price)).slice(0, 3);
+    const similar = CARS.filter(x => x.id !== c.id && (x.body === c.body || Math.abs(salePrice(x) - salePrice(c)) < 400000)).sort((a, b) => Math.abs(salePrice(a) - salePrice(c)) - Math.abs(salePrice(b) - salePrice(c))).slice(0, 3);
     const regYear = c.year;
     const overview = [
       ['tag', 'Brand', c.brand], ['car', 'Model', c.model], ['cal', 'Manufacturing year', c.year],
-      ['rupee', 'Listed price', lakh(c.price)], ['gauge', 'Kilometres driven', kms(c.km)], ['fuel', 'Fuel type', c.fuel],
+      ['rupee', 'Listed price', lakh(salePrice(c))], ['gauge', 'Kilometres driven', kms(c.km)], ['fuel', 'Fuel type', c.fuel],
       ['gear', 'Transmission', c.trans], ['user', 'Ownership', ordinal(c.owners) + ' owner'], ['file', 'Registration', c.rto + ' · ' + regYear + ' (sample)']
     ];
     const specs = [['Engine', c.eng], ['Power', c.power], ['Torque', c.torque], ['Mileage (claimed)', c.mileage], ['Transmission', c.gears], ['Drivetrain', c.drive], ['Seating capacity', c.seats + ' seats'], ['Body type', c.body], ['Fuel tank capacity', c.tank], ['Boot space', c.boot], ['Ground clearance', c.ground], ['Colour', c.colour]];
     const accessories = ['Floor mats', 'Mud flaps', 'Seat covers', 'Dash camera', 'Spare key', 'Owner’s manual', 'Tool kit & jack', 'Body cover'];
     const accOn = accessories.filter((a, i) => (hashSeed(c.id + a) % 10) < 7 || i < 2);
-    const waMsg = 'Hi, I am interested in the ' + c.year + ' ' + carName(c) + ' ' + c.variant + ' listed at ' + lakh(c.price) + ' (ref ' + c.id + ').';
+    const waMsg = 'Hi, I am interested in the ' + c.year + ' ' + carName(c) + ' ' + c.variant + ' listed at ' + lakh(salePrice(c)) + ' (ref ' + c.id + ').';
     const toc = [['ov', 'Overview'], ['sp', 'Specifications'], ['fe', 'Features'], ['ie', 'Interior & exterior'], ['in', 'Inspection'], ['co', 'Condition'], ['ac', 'Accessories'], ['ow', 'Ownership'], ['em', 'EMI calculator']];
     const sec = (id, title, body, extra) => '<section class="cd-sec reveal" id="sec-' + id + '" aria-labelledby="h-' + id + '"><div class="flex flex-wrap items-center justify-between gap-3" style="margin-bottom:16px"><h2 class="t-h3" id="h-' + id + '" style="font-size:20px">' + title + '</h2>' + (extra || '') + '</div>' + body + '</section>';
     return pageHead([['Home', '#/'], ['Buy used cars', '#/buy'], [c.year + ' ' + carName(c), '']],
       esc(c.year + ' ' + carName(c)), esc(c.variant) + ' · ' + esc(c.city),
-      '<div class="flex flex-wrap gap-2" style="margin-top:14px"><span class="badge" style="background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)">' + icon(BADGE_ICON[c.badge] || 'tag', '', 14) + esc(c.badge) + '</span>' +
+      '<div class="flex flex-wrap gap-2" style="margin-top:14px"><span class="badge" style="background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)">' + icon(BADGE_ICON[c.badge] || 'tag', '', 14) + esc(c.badge) + '</span>' + (c.discountPercent ? '<span class="badge cc-flag-discount">' + c.discountPercent + '% OFF</span>' : '') + (c.negotiable ? '<span class="badge cc-flag-negotiable">Negotiable</span>' : '') +
       [['gauge', kms(c.km)], ['fuel', c.fuel], ['gear', c.trans], ['user', ordinal(c.owners) + ' owner'], ['pin', c.city]].map(x => '<span class="tag tnum">' + icon(x[0], '', 14) + esc(x[1]) + '</span>').join('') +
       '<span class="tag tag-sample">Sample listing</span></div>') +
     '<div class="wrap cd-grid">' +
@@ -1753,12 +1754,12 @@ ROUTES.car = {
           '<div class="tl-i"><p style="font-weight:600">Insurance</p><p class="t-small muted">Comprehensive policy · valid till Aug 2027 (sample)</p></div>' +
           '<div class="tl-i"><p style="font-weight:600">Service history</p><p class="t-small muted">' + (3 + (hashSeed(c.id) % 5)) + ' authorised service visits recorded (sample)</p></div>' +
           '</div></div>') +
-        sec('em', 'EMI calculator', '<div class="card pad">' + emiWidget('cemi', c.price, false) + '</div>') +
+        sec('em', 'EMI calculator', '<div class="card pad">' + emiWidget('cemi', salePrice(c), false) + '</div>') +
       '</div>' +
       '<aside class="aside-sticky" aria-label="Price summary">' +
         '<div class="card pad" style="display:grid;gap:16px">' +
-          '<div><p class="t-small muted">Listed price</p><p class="price" style="font-size:32px;line-height:38px">' + lakh(c.price) + '</p><p class="t-small muted tnum">' + inr(c.price) + ' · fixed price (sample)</p></div>' +
-          '<div class="flex items-center justify-between" style="padding:12px 14px;border-radius:10px;background:var(--surface2)"><div><p class="t-cap muted">EMI estimate</p><p style="font-weight:700" class="tnum">' + inr(quickEmi(c.price)) + '/month</p></div><button type="button" class="link t-small" data-jump="sec-em">Customise</button></div>' +
+          '<div><p class="t-small muted">Listed price</p><p class="price" style="font-size:32px;line-height:38px">' + lakh(salePrice(c)) + '</p>' + (c.discountPercent ? '<p class="t-small muted tnum"><span class="price-old">' + lakh(c.price) + '</span> original price</p>' : '') + '</div>' +
+          '<div class="flex items-center justify-between" style="padding:12px 14px;border-radius:10px;background:var(--surface2)"><div><p class="t-cap muted">EMI estimate</p><p style="font-weight:700" class="tnum">' + inr(quickEmi(salePrice(c))) + '/month</p></div><button type="button" class="link t-small" data-jump="sec-em">Customise</button></div>' +
           '<button type="button" class="btn btn-primary btn-lg btn-block" data-book>' + icon('cal', '', 18) + 'Book appointment</button>' +
           '<button type="button" class="btn btn-ghost btn-block" data-callback>' + icon('headset', '', 18) + 'Request a call</button>' +
           '<div class="grid grid-cols-2 gap-2"><a class="btn btn-wa" href="' + waHref(waMsg) + '" target="_blank" rel="noopener">' + icon('chat', '', 18) + 'WhatsApp</a><a class="btn btn-ghost" href="' + telHref() + '">' + icon('phone', '', 18) + 'Call</a></div>' +
@@ -1770,7 +1771,7 @@ ROUTES.car = {
       '</aside>' +
     '</div>' +
     (similar.length ? '<section class="sec band"><div class="wrap">' + sectionTitle('You may also like', 'Similar cars', null, '<a class="link" href="#/buy">Browse all ' + icon('arrowR', '', 16) + '</a>') + '<div class="grid-cars g3h">' + similar.map(carCard).join('') + '</div></div></section>' : '') +
-    '<div class="mbar" role="region" aria-label="Price and booking"><div style="min-width:0"><p class="t-cap muted truncate">' + esc(c.year + ' ' + carName(c)) + '</p><p style="font-weight:750" class="tnum">' + lakh(c.price) + '</p></div><div class="flex gap-2"><a class="icon-btn" href="' + telHref() + '" aria-label="Call">' + icon('phone') + '</a><button type="button" class="btn btn-primary" data-book>Book appointment</button></div></div>';
+    '<div class="mbar" role="region" aria-label="Price and booking"><div style="min-width:0"><p class="t-cap muted truncate">' + esc(c.year + ' ' + carName(c)) + '</p><p style="font-weight:750" class="tnum">' + lakh(salePrice(c)) + '</p></div><div class="flex gap-2"><a class="icon-btn" href="' + telHref() + '" aria-label="Call">' + icon('phone') + '</a><button type="button" class="btn btn-primary" data-book>Book appointment</button></div></div>';
   },
   mount(p) {
     const c = CARS.find(x => x.id === p) || CARS[0];
