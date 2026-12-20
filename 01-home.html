@@ -252,7 +252,7 @@ body.lock{overflow:hidden}
 .slot:active:not(:disabled){transform:scale(.97)}
 .slot[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
-.datechip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:68px;min-height:72px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--canvas);transition:border-color var(--t2),background-color var(--t2),transform var(--t1);flex:none;scroll-snap-align:start}
+.datechip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:72px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--canvas);transition:border-color var(--t2),background-color var(--t2),transform var(--t1)}
 .datechip:hover{border-color:var(--muted)}
 .datechip:active{transform:scale(.97)}
 .datechip[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
@@ -397,7 +397,7 @@ body.lock{overflow:hidden}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
 
 /* ============ SELL ============ */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stp{display:flex;flex-direction:column;gap:8px}
 .stp .bar{height:6px}
 .stp .bar>i{animation:none;transition:transform var(--t4) var(--e);transform:scaleX(0)}
@@ -410,7 +410,7 @@ body.lock{overflow:hidden}
 .stp.done .stp-n{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .plate{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:8px;background:#F7F6F3;color:#101317;border:2px solid #101317;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .plate .ind{display:grid;place-items:center;width:26px;height:30px;border-radius:4px;background:#1D4ED8;color:#fff;font-size:10px;font-weight:700;letter-spacing:0}
-.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.dates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.photo-upload-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.photo-upload{display:grid;align-content:start;gap:12px;padding:16px;border:1px dashed var(--line);border-radius:var(--r-card);background:var(--surface)}.photo-list{display:grid;gap:8px}.photo-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.photo-preview{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}.photo-preview>img{display:block;width:100%;height:104px;object-fit:cover;background:var(--surface2)}.photo-preview-meta{display:grid;gap:8px;padding:8px}.photo-preview-name{overflow:hidden;margin:0;color:var(--muted);font-size:11px;line-height:14px;text-overflow:ellipsis;white-space:nowrap}.photo-preview-actions{display:flex;align-items:center;gap:4px}.photo-preview-actions .btn{min-height:40px;padding:0 8px;font-size:12px}@media (min-width:640px){.photo-upload-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ============ REVIEWS ============ */
 .stars{display:inline-flex;gap:2px;color:#F5B301}
@@ -1829,15 +1829,15 @@ ROUTES.finance = {
 };
 
 /* =====================================================================
-   SELL YOUR CAR — 3-step flow
+   SELL YOUR CAR — 4-step flow
    ===================================================================== */
-const SELL0 = () => ({ step: 1, dir: 'f', d: { name: '', mobile: '', email: '', city: '', area: '', reg: '', km: '', price: '', brand: '', model: '', year: '', fuel: '', trans: '', owners: '', date: '', slot: '', mode: 'showroom', address: '', sellCity: '' }, lookup: null, manual: false, done: false, ref: '' });
+const SELL0 = () => ({ step: 1, dir: 'f', d: { name: '', mobile: '', email: '', city: '', area: '', reg: '', km: '', price: '', brand: '', model: '', year: '', fuel: '', trans: '', owners: '', date: '', slot: '', mode: 'showroom', address: '', sellCity: '' }, photos: { exterior: [], interior: [], tires: [], damage: [] }, lookup: null, manual: false, done: false, ref: '' });
 let SELL = SELL0();
 const SLOTS = [['10:00 AM', 1], ['11:30 AM', 1], ['1:00 PM', 0], ['2:30 PM', 1], ['4:00 PM', 1], ['5:30 PM', 0], ['7:00 PM', 1]];
 ROUTES.sell = {
   title: 'Sell your car',
   render() {
-    return pageHead([['Home', '#/'], ['Sell your car', '']], 'Sell your car in three steps', 'Share your details, add your registration number and book an inspection. This flow is a visual demonstration — nothing is submitted.') +
+    return pageHead([['Home', '#/'], ['Sell your car', '']], 'Sell your car in four steps', 'Share your details, add your registration number, book an inspection and optionally add vehicle photos. This is a visual demonstration.') +
     '<section class="wrap" style="padding-bottom:80px"><div class="grid gap-8 lg:grid-cols-3">' +
       '<div class="lg:col-span-2"><div class="card pad" style="padding:24px">' +
         '<div id="sellSteps"></div>' +
@@ -1854,9 +1854,9 @@ ROUTES.sell = {
   mount() { if (SELL.done) SELL = SELL0(); drawSell(); }
 };
 function drawSteps() {
-  const labels = ['Personal details', 'Vehicle details', 'Book appointment'];
-  const pct = SELL.done ? 100 : Math.round(((SELL.step - 1) / 3) * 100 + 100 / 6);
-  $('#sellSteps').innerHTML = '<div class="flex justify-between items-center t-small" style="margin-bottom:10px"><span class="muted">' + (SELL.done ? 'Completed' : 'Step ' + SELL.step + ' of 3') + '</span><span class="tnum muted">' + pct + '%</span></div>' +
+  const labels = ['Personal details', 'Vehicle details', 'Book appointment', 'Vehicle photos (optional)'];
+  const pct = SELL.done ? 100 : Math.round(((SELL.step - 1) / 4) * 100 + 100 / 8);
+  $('#sellSteps').innerHTML = '<div class="flex justify-between items-center t-small" style="margin-bottom:10px"><span class="muted">' + (SELL.done ? 'Completed' : 'Step ' + SELL.step + ' of 4') + '</span><span class="tnum muted">' + pct + '%</span></div>' +
     '<div class="steps" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Sell your car progress">' + labels.map((l, i) => {
       const n = i + 1, cls = SELL.done || n < SELL.step ? 'done' : n === SELL.step ? 'cur' : '';
       return '<div class="stp ' + cls + '"><div class="bar"><i></i></div><div class="stp-l"><span class="stp-n">' + (cls === 'done' ? icon('check', '', 14) : n) + '</span><span class="hidden sm:inline">' + l + '</span></div></div>';
@@ -1868,13 +1868,13 @@ function drawSell() {
   const b = $('#sellBody'); const D = SELL.d;
   b.className = SELL.dir === 'f' ? 'step-in-f' : 'step-in-b';
   if (SELL.done) {
-    const dt = new Date(D.date + 'T12:00:00');
+    const dt = new Date(D.date + 'T12:00:00'), photoCount = Object.values(SELL.photos).reduce((total, files) => total + files.length, 0);
     b.innerHTML = '<div style="display:grid;gap:20px;justify-items:center;text-align:center;padding:16px 0">' +
       '<span class="ico-tile" style="width:72px;height:72px;border-radius:999px;background:var(--ok-bg);color:var(--ok)">' + icon('checkC', '', 36) + '</span>' +
       '<div><h2 class="t-h2">Your inspection request is ready</h2><p class="muted prose-w" style="margin:8px auto 0">Thank you, ' + esc(D.name.split(' ')[0]) + '. Here is a summary of the appointment you selected.</p></div>' +
       '<span class="tag tag-sample">Demo reference ' + SELL.ref + ' · not submitted, no slot reserved</span>' +
       '<dl class="kv" style="width:100%;text-align:left">' +
-        [['cal', 'Date', WD[dt.getDay()] + ', ' + dt.getDate() + ' ' + MO[dt.getMonth()] + ' ' + dt.getFullYear()], ['clock', 'Time', D.slot], ['pin', 'Location', D.mode === 'showroom' ? 'Showroom inspection' : 'Doorstep · ' + D.address], ['car', 'Vehicle', (SELL.manual ? D.brand + ' ' + D.model + ' ' + D.year : SELL.lookup.brand + ' ' + SELL.lookup.model + ' ' + SELL.lookup.year)], ['file', 'Registration', D.reg.toUpperCase()], ['user', 'Contact', D.mobile]].map(x => '<div><dt>' + icon(x[0], '', 16) + x[1] + '</dt><dd>' + esc(x[2]) + '</dd></div>').join('') +
+        [['cal', 'Date', WD[dt.getDay()] + ', ' + dt.getDate() + ' ' + MO[dt.getMonth()] + ' ' + dt.getFullYear()], ['clock', 'Time', D.slot], ['camera', 'Vehicle photos', photoCount ? photoCount + ' selected (demo)' : 'Skipped (optional)'], ['pin', 'Location', D.mode === 'showroom' ? 'Showroom inspection' : 'Doorstep · ' + D.address], ['car', 'Vehicle', (SELL.manual ? D.brand + ' ' + D.model + ' ' + D.year : SELL.lookup.brand + ' ' + SELL.lookup.model + ' ' + SELL.lookup.year)], ['file', 'Registration', D.reg.toUpperCase()], ['user', 'Contact', D.mobile]].map(x => '<div><dt>' + icon(x[0], '', 16) + x[1] + '</dt><dd>' + esc(x[2]) + '</dd></div>').join('') +
       '</dl>' +
       '<div class="flex flex-wrap gap-3 justify-center"><a href="#/" class="btn btn-ghost">' + icon('home', '', 18) + 'Back to home</a><button type="button" class="btn btn-primary" id="sellAgain">' + icon('refresh', '', 18) + 'Sell another car</button></div></div>';
     $('#sellAgain').addEventListener('click', () => { SELL = SELL0(); drawSell(); });
@@ -1946,7 +1946,8 @@ function drawSell() {
     if (!D.date) D.date = localDate(days[0]);
     b.innerHTML = '<!-- BACKEND: Appointment booking -->' +
       '<form id="s3" novalidate style="display:grid;gap:24px"><div><h2 class="t-h3" style="font-size:20px">Book an inspection appointment</h2><p class="t-small muted">Pick a date, time and where the inspection should happen. Availability shown is sample data.</p></div>' +
-      '<fieldset style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:10px">Preferred date</legend><div class="dates" role="group">' + days.map(d => { const v = localDate(d); return '<button type="button" class="datechip" data-date="' + v + '" aria-pressed="' + (D.date === v) + '" aria-label="' + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + '"><span class="w">' + WD[d.getDay()] + '</span><span class="d tnum">' + d.getDate() + '</span><span class="m">' + MO[d.getMonth()] + '</span></button>'; }).join('') + '</div></fieldset>' +
+      
+      '<fieldset style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:10px">Preferred date</legend><div class="dates" role="group" aria-label="Choose a preferred date">' + days.map(d => { const v = localDate(d); return '<button type="button" class="datechip" data-date="' + v + '" aria-pressed="' + (D.date === v) + '" aria-label="' + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + '"><span class="w">' + WD[d.getDay()] + '</span><span class="d tnum">' + d.getDate() + '</span><span class="m">' + MO[d.getMonth()] + '</span></button>'; }).join('') + '</div></fieldset>' +
       '<fieldset style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:10px">Available time slot</legend><div class="flex flex-wrap gap-2">' + SLOTS.map(s => '<button type="button" class="slot tnum" data-slot="' + s[0] + '" aria-pressed="' + (D.slot === s[0]) + '"' + (s[1] ? '' : ' disabled aria-label="' + s[0] + ', fully booked"') + '>' + s[0] + (s[1] ? '' : ' · Full') + '</button>').join('') + '</div><p class="ferr" id="slot-err" role="alert">' + icon('alert', '', 16) + '<span>Please choose a time slot</span></p></fieldset>' +
       '<fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px"><legend class="flabel" style="margin-bottom:10px">Preferred location</legend>' +
         '<label class="rad-card"><input type="radio" name="mode" value="showroom"' + (D.mode === 'showroom' ? ' checked' : '') + '><span><b>Showroom inspection</b><br><span class="t-small muted">' + esc(CONFIG.address) + '</span></span></label>' +
@@ -1954,7 +1955,7 @@ function drawSell() {
       '</fieldset>' +
       '<div id="addrBox"' + (D.mode === 'doorstep' ? '' : ' hidden') + '>' + field('address', 'Inspection address', { type: 'textarea', rules: D.mode === 'doorstep' ? 'required' : '', ph: 'House / flat, street, landmark', value: D.address }) + '</div>' +
       sampleNote('This is a visual demonstration. Confirming will not submit your details or reserve an appointment.') +
-      '<div class="flex flex-wrap justify-between gap-3"><button type="button" class="btn btn-ghost btn-lg" id="back3">' + icon('arrowL', '', 18) + 'Back</button><button class="btn btn-primary btn-lg" type="submit">' + icon('cal', '', 18) + 'Confirm appointment</button></div></form>';
+      '<div class="flex flex-wrap justify-between gap-3"><button type="button" class="btn btn-ghost btn-lg" id="back3">' + icon('arrowL', '', 18) + 'Back</button><button class="btn btn-primary btn-lg" type="submit">' + icon('cal', '', 18) + 'Continue to photos</button></div></form>';
     const f = $('#s3'); bindValidation(f);
     f.addEventListener('click', e => {
       const d = e.target.closest('[data-date]'); if (d) { D.date = d.dataset.date; $$('[data-date]', f).forEach(x => x.setAttribute('aria-pressed', x === d)); }
@@ -1970,12 +1971,69 @@ function drawSell() {
       if (!D.slot) { $('#slot-err').classList.add('show'); if (ok) $('[data-slot]:not(:disabled)', f).focus(); ok = false; }
       if (!ok) return;
       saveSell();
-      SELL.done = true; SELL.ref = 'DEMO-' + String(hashSeed(D.mobile + D.date + D.slot) % 900000 + 100000);
+      SELL.step = 4;
       SELL.dir = 'f'; drawSell(); scrollSell();
     });
   }
+  if (SELL.step === 4) {
+    const sections = [['exterior', 'Exterior', 'Front, rear and side views'], ['interior', 'Interior', 'Seats, dashboard and cabin'], ['tires', 'Tires', 'Tread and sidewall condition'], ['damage', 'Damage', 'Scratches, dents or other visible damage']];
+    const renderFiles = (key, title) => {
+      const photos = SELL.photos[key];
+      if (!photos.length) return '<p class="t-small muted">No photos selected (optional)</p>';
+      return '<div class="photo-preview-grid">' + photos.map((photo, index) => {
+        const photoName = title + ' photo ' + (index + 1), replaceId = 'photo-replace-' + key + '-' + index;
+        return '<article class="photo-preview"><img src="' + esc(photo.url) + '" alt="' + esc(photoName) + '"><div class="photo-preview-meta"><p class="photo-preview-name" title="' + esc(photo.file.name) + '">' + esc(photo.file.name) + '</p><div class="photo-preview-actions"><input class="sr-only" type="file" id="' + replaceId + '" data-photo-replace="' + key + '" data-photo-index="' + index + '" accept="image/*" aria-label="Replace ' + esc(photoName) + '"><label class="btn btn-ghost btn-sm" for="' + replaceId + '">Replace</label><button type="button" class="btn btn-plain btn-sm" data-photo-delete="' + key + '" data-photo-index="' + index + '" aria-label="Delete ' + esc(photoName) + '">Delete</button></div></div></article>';
+      }).join('') + '</div>';
+    };
+    b.innerHTML = '<form id="s4" novalidate style="display:grid;gap:24px"><div><h2 class="t-h3" style="font-size:20px">Upload vehicle photos (optional)</h2><p class="t-small muted">Add multiple photos to any section, replace or delete individual photos, or skip this step.</p></div>' +
+      '<div class="photo-upload-grid">' + sections.map(([key, title, description]) => { const photos = SELL.photos[key]; return '<article class="photo-upload"><div><h3 style="font-weight:650">' + esc(title) + '</h3><p class="t-small muted">' + esc(description) + '</p></div><input class="sr-only" type="file" id="sell-photo-' + key + '" data-photo-input="' + key + '" accept="image/*" multiple aria-label="Add ' + esc(title.toLowerCase()) + ' photos"><label class="btn btn-ghost btn-sm" data-photo-label="' + key + '" for="sell-photo-' + key + '">' + icon('camera', '', 16) + (photos.length ? 'Add more photos' : 'Choose photos') + '</label><p class="t-cap muted" data-photo-count="' + key + '">' + photos.length + ' photos selected</p><div class="photo-list" data-photo-list="' + key + '" aria-live="polite">' + renderFiles(key, title) + '</div></article>'; }).join('') + '</div>' +
+      sampleNote('Photos are previewed locally for this demo only. They are not sent or saved.') +
+      '<div class="flex flex-wrap justify-between gap-3"><button type="button" class="btn btn-ghost btn-lg" id="back4">' + icon('arrowL', '', 18) + 'Back</button><div class="flex flex-wrap gap-3"><button type="button" class="btn btn-plain btn-lg" id="skipPhotos">Skip photos</button><button class="btn btn-primary btn-lg" type="submit">Finish</button></div></div></form>';
+    const f = $('#s4');
+    const refreshPhotoSection = (key, title) => {
+      const photos = SELL.photos[key];
+      $('[data-photo-list="' + key + '"]', f).innerHTML = renderFiles(key, title);
+      $('[data-photo-count="' + key + '"]', f).textContent = photos.length + ' photos selected';
+      $('[data-photo-label="' + key + '"]', f).innerHTML = icon('camera', '', 16) + (photos.length ? 'Add more photos' : 'Choose photos');
+    };
+    f.addEventListener('change', e => {
+      const replaceInput = e.target.closest('[data-photo-replace]');
+      if (replaceInput) {
+        const file = replaceInput.files[0]; if (!file) return;
+        if (!file.type.startsWith('image/')) { toast('Choose an image file to replace this photo.', 'warn'); replaceInput.value = ''; return; }
+        const key = replaceInput.dataset.photoReplace, index = Number(replaceInput.dataset.photoIndex), current = SELL.photos[key][index];
+        if (!current) { toast('That photo is no longer available.', 'warn'); return; }
+        const url = URL.createObjectURL(file);
+        URL.revokeObjectURL(current.url);
+        SELL.photos[key][index] = { file, url };
+        replaceInput.value = '';
+        refreshPhotoSection(key, sections.find(section => section[0] === key)[1]);
+        return;
+      }
+      const input = e.target.closest('[data-photo-input]'); if (!input) return;
+      const selected = Array.from(input.files || []), images = selected.filter(file => file.type.startsWith('image/'));
+      if (images.length !== selected.length) toast('Some selected files were skipped because they are not images.', 'warn');
+      const key = input.dataset.photoInput;
+      SELL.photos[key].push(...images.map(file => ({ file, url: URL.createObjectURL(file) })));
+      input.value = '';
+      refreshPhotoSection(key, sections.find(section => section[0] === key)[1]);
+    });
+    f.addEventListener('click', e => {
+      const button = e.target.closest('[data-photo-delete]'); if (!button) return;
+      const key = button.dataset.photoDelete, index = Number(button.dataset.photoIndex), removed = SELL.photos[key].splice(index, 1)[0];
+      if (!removed) return;
+      URL.revokeObjectURL(removed.url);
+      refreshPhotoSection(key, sections.find(section => section[0] === key)[1]);
+    });
+    const releasePreviews = () => Object.values(SELL.photos).forEach(photos => photos.forEach(photo => URL.revokeObjectURL(photo.url)));
+    const finish = () => { releasePreviews(); SELL.done = true; SELL.ref = 'DEMO-' + String(hashSeed(D.mobile + D.date + D.slot) % 900000 + 100000); SELL.dir = 'f'; drawSell(); scrollSell(); };
+    $('#back4').addEventListener('click', () => { SELL.step = 3; SELL.dir = 'b'; drawSell(); scrollSell(); });
+    $('#skipPhotos').addEventListener('click', () => { releasePreviews(); SELL.photos = { exterior: [], interior: [], tires: [], damage: [] }; finish(); });
+    f.addEventListener('submit', e => { e.preventDefault(); finish(); });
+  }
 }
 function toggleManual(on) {
+
   saveSell();
   SELL.manual = on;
   const box = $('#manualBox'); box.hidden = !on;
