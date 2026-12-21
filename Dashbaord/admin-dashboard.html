@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1013">
+<title>Dealer Admin Dashboard — Nocturne Motors</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1013;--panel:#161a1f;--panel2:#1c2128;--line:#2a3038;--ink:#f2f4f6;--muted:#9aa3ae;--accent:#ff5b2e;--accent-soft:rgba(255,91,46,.13);--green:#34d399;--green-soft:rgba(52,211,153,.12);--yellow:#fbbf24;--yellow-soft:rgba(251,191,36,.12);--blue:#60a5fa;--blue-soft:rgba(96,165,250,.12);--red:#f87171;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}svg{display:block}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:#111418;padding:22px 16px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 26px}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#111418;font-size:20px;font-weight:900}.brand strong{display:block;font-size:14px;letter-spacing:.01em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.nav-label{padding:10px 10px 7px;color:#737d88;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.nav{display:grid;gap:4px}.nav a{min-height:42px;display:flex;align-items:center;gap:11px;padding:0 11px;border:1px solid transparent;border-radius:9px;color:#b9c0c8;font-size:13px;font-weight:550}.nav a:hover,.nav a.active{background:var(--panel2);color:var(--ink)}.nav a.active{border-color:#343b44}.nav-ico{width:18px;text-align:center;color:#8f99a4;font-size:15px}.nav a.active .nav-ico{color:var(--accent)}.nav-count{margin-left:auto;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:700}.side-bottom{margin-top:auto}.user-card{display:flex;align-items:center;gap:10px;padding:12px 8px 2px;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#34302e;color:#ffb39e;font-size:12px;font-weight:750}.user-card strong{display:block;font-size:12px}.user-card small{display:block;color:var(--muted);font-size:10px}.main{min-width:0;padding:0 30px 34px}.topbar{height:74px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}.mobile-menu{display:none}.breadcrumb{font-size:12px;color:var(--muted)}.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.search{position:relative;width:min(280px,28vw)}.search input{width:100%;height:38px;padding:0 12px 0 36px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);outline:none}.search input:focus{border-color:#69727c}.search span{position:absolute;left:12px;top:8px;color:var(--muted)}.icon-btn,.btn{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 12px;color:var(--ink)}.icon-btn{width:38px;padding:0;display:grid;place-items:center;color:var(--muted)}.btn:hover,.icon-btn:hover{border-color:#626c77}.btn-primary{border-color:var(--accent);background:var(--accent);color:#101317;font-weight:750}.btn-primary:hover{background:#ff7350;border-color:#ff7350}.btn-sm{height:32px;padding:0 10px;font-size:11px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 0 20px}.eyebrow{color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.page-head h1{margin:4px 0 2px;font-size:25px;line-height:1.2;letter-spacing:-.04em}.page-head p{margin:0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}.stat{padding:17px 18px}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.stat-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--panel2);color:var(--accent);font-size:14px}.stat-value{margin-top:11px;font-size:25px;font-weight:750;letter-spacing:-.04em;line-height:1}.stat-foot{display:flex;align-items:center;gap:5px;margin-top:9px;color:var(--muted);font-size:10px}.positive{color:var(--green)}.negative{color:var(--red)}.dash-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);margin-bottom:14px}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 0}.card-head h2{margin:0;font-size:13px;letter-spacing:-.01em}.card-head p{margin:3px 0 0;color:var(--muted);font-size:10px}.select{height:31px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted);font-size:10px}.chart-wrap{padding:13px 15px 11px}.chart{width:100%;height:190px;overflow:visible}.chart text{fill:#89939f;font:10px Inter,system-ui,sans-serif}.chart .grid-line{stroke:#2a3038;stroke-width:1}.chart .line-main{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:url(#areaFill)}.chart-foot{display:flex;justify-content:space-between;gap:8px;padding:0 8px;color:var(--muted);font-size:9px}.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}.ring-area{display:grid;place-items:center;padding:18px 12px 8px}.donut{width:142px;height:142px;position:relative;border-radius:50%;background:conic-gradient(var(--accent) 0 41%,#7b8490 41% 69%,#59636e 69% 86%,#34414b 86% 100%);display:grid;place-items:center}.donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--panel)}.donut-center{position:relative;text-align:center}.donut-center strong{display:block;font-size:23px;line-height:1.1}.donut-center small{color:var(--muted);font-size:10px}.legend-list{display:grid;gap:9px;padding:2px 18px 17px}.legend-row{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}.legend-row strong{margin-left:auto;color:var(--ink);font-size:10px}.legend-dot{width:8px;height:8px;border-radius:50%}.table-card{overflow:hidden}.table-controls{display:flex;align-items:center;gap:6px}.filter-tab{height:28px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:10px}.filter-tab.active,.filter-tab:hover{border-color:var(--line);background:var(--panel2);color:var(--ink)}.table-wrap{overflow:auto;margin-top:15px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{padding:10px 16px;text-align:left;background:#191e24;color:#858f9a;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}td{padding:12px 16px;border-top:1px solid var(--line);font-size:11px}tbody tr:hover{background:#1a1f25}.vehicle-cell{display:flex;align-items:center;gap:10px}.vehicle-thumb{width:38px;height:31px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(145deg,#2c333b,#171b20);color:#a5afb8;font-size:16px}.vehicle-cell strong{display:block;font-size:11px}.vehicle-cell small{display:block;color:var(--muted);font-size:9px}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:700}.badge-green{background:var(--green-soft);color:var(--green)}.badge-yellow{background:var(--yellow-soft);color:var(--yellow)}.badge-blue{background:var(--blue-soft);color:var(--blue)}.status-cell{color:var(--muted)}.bottom-grid{grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr)}.activity{display:grid;gap:0;padding:8px 18px 15px}.activity-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #252b32}.activity-item:last-child{border:0}.activity-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--panel2);color:var(--accent);font-size:12px}.activity-item p{margin:0;font-size:10px}.activity-item small{display:block;margin-top:2px;color:var(--muted);font-size:9px}.activity-item strong{font-weight:650}.insight{padding:18px}.insight-highlight{padding:12px;border:1px solid #4a3028;border-radius:10px;background:var(--accent-soft)}.insight-highlight strong{font-size:19px;letter-spacing:-.03em}.insight-highlight p{margin:3px 0 0;color:#d4a99d;font-size:10px}.insight-list{display:grid;gap:12px;margin-top:15px}.insight-line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.insight-line strong{color:var(--ink);font-size:10px}.toast{position:fixed;right:20px;bottom:20px;z-index:30;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:#222830;color:var(--ink);box-shadow:0 14px 40px #0008;font-size:12px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:none}.modal{width:min(760px,calc(100vw - 32px));max-height:92vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}.modal::backdrop{background:#030405b8;backdrop-filter:blur(3px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0;font-size:15px}.modal-body{display:grid;gap:13px;padding:18px;overflow:auto;max-height:calc(92vh - 60px)}.field{display:grid;gap:5px}.field label{color:var(--muted);font-size:10px}.field input,.field select,.field textarea{min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}.field textarea{resize:vertical;min-height:70px}.field input[type=checkbox]{min-height:0;width:16px;height:16px;accent-color:var(--accent)}.form-section{padding:13px;border:1px solid var(--line);border-radius:10px}.form-section h3{margin:0 0 11px;font-size:11px;color:var(--ink)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check-field{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.price-preview{color:var(--muted);font-size:11px}.photo-tile{position:relative;min-width:0}.photo-tile img{width:100%;height:78px;object-fit:cover;border-radius:6px}.photo-remove{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#101317dd;color:white}.empty{display:none;padding:26px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:1100px){.main{padding:0 20px 28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:minmax(0,1.4fr) minmax(230px,.8fr)}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;width:250px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:16px 0 40px #0008}.sidebar.open{transform:none}.mobile-menu{display:grid}.main{padding:0 16px 25px}.topbar{height:64px}.dash-grid,.bottom-grid{grid-template-columns:1fr}.page-head h1{font-size:22px}}
+@media(max-width:520px){.main{padding:0 12px 22px}.topbar{gap:9px}.breadcrumb{display:none}.search{width:auto;flex:1}.search input{height:36px}.top-actions{gap:6px}.head-actions .btn:not(.btn-primary){display:none}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.stat-top{font-size:10px}.page-head{padding:20px 0 15px;align-items:flex-start}.page-head p{max-width:230px}.card-head{padding:14px 13px 0}.table-wrap{margin-top:11px}.chart-wrap{padding:12px 8px}.legend{gap:8px}}
+[data-dashboard-view][hidden]{display:none!important}.kpi-grid{grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);margin:0 0 14px}.kpi-chart{width:100%;height:176px}.kpi-donut{width:122px;height:122px;margin:12px auto}.kpi-key{display:grid;gap:8px;padding:0 18px 16px}.kpi-key>div{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}.kpi-key strong{margin-left:auto;color:var(--ink)}.kpi-footnote{margin:0 18px 14px;color:var(--muted);font-size:9px}
+@media(max-width:820px){.kpi-grid{grid-template-columns:1fr}}@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+.vehicle-thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.register-mode .topbar{display:none}.registration-page{max-width:1180px;margin:0 auto;padding:24px 0 42px}.register-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.register-head h1{margin:4px 0;font-size:26px;letter-spacing:-.04em}.register-head p{margin:0;color:var(--muted);font-size:12px}.wizard-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:16px;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.wizard-progress-step{position:relative;display:flex;align-items:center;gap:9px;min-width:0;color:var(--muted);font-size:10px}.wizard-progress-step:not(:last-child):after{content:"";height:1px;flex:1;margin:0 10px;background:var(--line)}.wizard-progress-step span:first-child{width:26px;height:26px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--panel2);font-weight:750}.wizard-progress-step.active{color:var(--ink)}.wizard-progress-step.active span:first-child{border-color:var(--accent);background:var(--accent);color:#101317}.wizard-progress-step.complete span:first-child{border-color:var(--green);background:var(--green-soft);color:var(--green)}.wizard-progress-step strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.wizard-panel{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.wizard-panel[hidden]{display:none!important}.wizard-intro{margin-bottom:20px}.wizard-intro h2{margin:0;font-size:20px;letter-spacing:-.03em}.wizard-intro p{margin:5px 0 0;color:var(--muted);font-size:11px}.demo-notice{display:flex;gap:10px;padding:12px;border:1px solid #485b75;border-radius:10px;background:var(--blue-soft);color:#c6d9f1;font-size:10px}.demo-notice strong{display:block;color:#e4efff;font-size:11px}.image-drop{display:grid;place-items:center;min-height:228px;padding:26px;border:1px dashed #56616e;border-radius:14px;background:linear-gradient(145deg,#1c2229,#14181d);text-align:center}.image-drop.has-image{border-style:solid;border-color:var(--accent)}.image-drop input{max-width:100%;margin-top:14px;color:var(--muted);font-size:10px}.image-drop img{display:block;max-height:230px;max-width:100%;margin:12px auto 0;border-radius:10px;object-fit:contain}.image-drop .drop-icon{font-size:30px;color:var(--accent)}.scan-status{min-height:24px;margin-top:12px;color:var(--muted);font-size:11px}.scan-status.success{color:var(--green)}.scan-status.error{color:var(--red)}.wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.wizard-actions-right{display:flex;gap:8px;margin-left:auto}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-card{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}.review-card h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:12px}.review-card button{border:0;background:none;color:var(--accent);font-size:10px}.review-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:10px}.review-line:last-child{border:0}.review-line span:first-child{color:var(--muted)}.review-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.review-photo-grid img{width:100%;height:78px;object-fit:cover;border-radius:7px}.wizard-step-count{color:var(--muted);font-size:10px}.wizard-next[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.registration-page{padding-top:18px}.wizard-progress{padding:12px 10px}.wizard-progress-step{justify-content:center}.wizard-progress-step strong{display:none}.wizard-progress-step:not(:last-child):after{margin:0 4px}.wizard-panel{padding:17px}.review-grid{grid-template-columns:1fr}.register-head h1{font-size:22px}}@media(max-width:520px){.register-head{align-items:flex-start;flex-direction:column}.image-drop{min-height:190px}.wizard-actions{align-items:stretch}.wizard-actions .btn{flex:1}.wizard-actions-right{flex:1}.wizard-actions-right .btn{flex:1}}
+.image-drop img[hidden]{display:none!important}.image-drop .drop-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--accent-soft);color:var(--accent)}.image-drop .drop-icon svg{width:26px;height:26px}.file-input-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-input-hidden:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}.image-drop.drag-over{border-color:var(--accent);background:#241c1a}
+[data-dashboard-view][hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#view-overview" aria-label="Nocturne Motors admin home"><span class="brand-mark">N</span><span><strong>Nocturne Motors</strong><small>Dealer admin</small></span></a>
+    <div class="nav-label">Dealer workspace</div>
+    <nav class="nav" aria-label="Admin navigation">
+      <a class="active" href="#view-overview"><span class="nav-ico">▦</span>KPI dashboard</a>
+      <a href="#view-inventory"><span class="nav-ico">▱</span>Vehicle inventory<span class="nav-count">128</span></a>
+      <a href="#view-leads"><span class="nav-ico">♧</span>Website leads<span class="nav-count" id="leadNavCount">4</span></a>
+      <a href="#view-appointments"><span class="nav-ico">▣</span>Appointments</a>
+      <a href="#view-contacts"><span class="nav-ico">✉</span>Contact inbox</a>
+      <a href="#view-analytics"><span class="nav-ico">⌁</span>Analytics</a>
+    </nav>
+    <div class="nav-label" style="margin-top:20px">Manage</div>
+    <nav class="nav" aria-label="Vehicle management">
+      <a href="#view-register" id="registerVehicleNav"><span class="nav-ico">＋</span>Register a vehicle</a>
+    </nav>
+    <div class="side-bottom">
+      <a class="nav" href="sales-operations-dashboard.html#view-overview" style="display:flex"><span class="nav-ico">⇄</span><span style="font-size:12px">Sales & operations</span></a>
+      <div class="user-card"><span class="avatar">AK</span><span><strong>Anil Kumar</strong><small>Workspace owner</small></span></div>
+    </div>
+  </aside>
+  <main class="main" id="overview">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> Overview</div>
+      <div class="top-actions">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search inventory..." aria-label="Search inventory"></label>
+        <button class="icon-btn" id="noticeBtn" aria-label="Notifications">♢</button>
+        <button class="icon-btn" id="helpBtn" aria-label="Help">?</button>
+      </div>
+    </header>
+    <section class="page-head" data-dashboard-view="overview">
+      <div><div class="eyebrow">Sunday, 20 December 2026</div><h1>Dealer KPI dashboard</h1><p>Dealership performance, enquiries, appointments and revenue at a glance.</p></div>
+      <div class="head-actions"><button class="btn" id="exportBtn">Export report</button><button class="btn btn-primary" id="addVehicle">＋ Add vehicle</button></div>
+    </section>
+    <section class="grid stats" aria-label="Business summary" data-dashboard-view="overview">
+      <article class="card stat"><div class="stat-top"><span>Active inventory</span><span class="stat-icon">▱</span></div><div class="stat-value" id="inventoryTotal">128</div><div class="stat-foot"><span class="positive">↗ 7.2%</span><span>vs. last month</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Open enquiries</span><span class="stat-icon">♧</span></div><div class="stat-value">64</div><div class="stat-foot"><span class="positive">↗ 12.4%</span><span>vs. last month</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Appointments today</span><span class="stat-icon">▣</span></div><div class="stat-value">18</div><div class="stat-foot"><span class="positive">11 confirmed</span><span>· 7 awaiting</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Sales this month</span><span class="stat-icon">₹</span></div><div class="stat-value">₹42.8L</div><div class="stat-foot"><span class="positive">↗ 9.6%</span><span>target ₹50L</span></div></article>
+    </section>
+    <section class="grid kpi-grid" aria-label="Key performance trends" data-dashboard-view="overview">
+      <article class="card">
+        <div class="card-head"><div><h2>Dealer performance</h2><p>Monthly sales revenue and completed deals</p></div><span class="badge badge-blue">Illustrative demo data</span></div>
+        <div class="chart-wrap">
+          <svg class="chart kpi-chart" viewBox="0 0 680 190" role="img" aria-label="Illustrative monthly dealership revenue trend">
+            <line class="grid-line" x1="48" y1="24" x2="660" y2="24"/><line class="grid-line" x1="48" y1="68" x2="660" y2="68"/><line class="grid-line" x1="48" y1="112" x2="660" y2="112"/><line class="grid-line" x1="48" y1="156" x2="660" y2="156"/>
+            <text x="4" y="27">₹50L</text><text x="4" y="71">₹35L</text><text x="4" y="115">₹20L</text><text x="4" y="159">₹5L</text>
+            <path class="area" d="M50 128 L105 117 L160 124 L215 96 L270 106 L325 79 L380 88 L435 61 L490 70 L545 49 L600 54 L655 34 L655 170 L50 170 Z"/>
+            <path class="line-main" d="M50 128 L105 117 L160 124 L215 96 L270 106 L325 79 L380 88 L435 61 L490 70 L545 49 L600 54 L655 34"/>
+            <text x="47" y="186">Jan</text><text x="155" y="186">Mar</text><text x="263" y="186">May</text><text x="371" y="186">Jul</text><text x="479" y="186">Sep</text><text x="587" y="186">Nov</text>
+          </svg>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Enquiry channels</h2><p>New enquiries this month</p></div></div>
+        <div class="donut kpi-donut" role="img" aria-label="Enquiry sources: website 46 percent, calls 28 percent, walk-ins 26 percent"><div class="donut-center"><strong>64</strong><small>enquiries</small></div></div>
+        <div class="kpi-key"><div><i class="legend-dot" style="background:var(--accent)"></i>Website<strong>46%</strong></div><div><i class="legend-dot" style="background:#7b8490"></i>Calls<strong>28%</strong></div><div><i class="legend-dot" style="background:#34414b"></i>Walk-ins<strong>26%</strong></div></div>
+      </article>
+    </section>
+    <section class="grid dash-grid" id="analytics" data-dashboard-view="analytics">
+      <article class="card">
+        <div class="card-head"><div><h2>Revenue overview</h2><p>Monthly revenue across completed sales</p></div><div class="legend"><span><i class="dot"></i>Revenue</span><select class="select" id="periodSelect" aria-label="Revenue period"><option>Last 12 months</option><option>Last 6 months</option></select></div></div>
+        <div class="chart-wrap">
+          <svg class="chart" viewBox="0 0 680 210" role="img" aria-label="Revenue trend chart from January to December">
+            <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5b2e" stop-opacity=".28"/><stop offset="1" stop-color="#ff5b2e" stop-opacity="0"/></linearGradient></defs>
+            <line class="grid-line" x1="42" y1="25" x2="660" y2="25"/><line class="grid-line" x1="42" y1="70" x2="660" y2="70"/><line class="grid-line" x1="42" y1="115" x2="660" y2="115"/><line class="grid-line" x1="42" y1="160" x2="660" y2="160"/>
+            <text x="2" y="28">₹50L</text><text x="2" y="73">₹35L</text><text x="2" y="118">₹20L</text><text x="2" y="163">₹5L</text>
+            <path class="area" d="M42 133 L98 121 L154 127 L210 96 L266 110 L322 79 L378 88 L434 59 L490 72 L546 48 L602 55 L658 31 L658 177 L42 177 Z"/>
+            <path class="line-main" d="M42 133 L98 121 L154 127 L210 96 L266 110 L322 79 L378 88 L434 59 L490 72 L546 48 L602 55 L658 31"/>
+            <text x="39" y="198">Jan</text><text x="94" y="198">Feb</text><text x="149" y="198">Mar</text><text x="204" y="198">Apr</text><text x="259" y="198">May</text><text x="315" y="198">Jun</text><text x="370" y="198">Jul</text><text x="426" y="198">Aug</text><text x="481" y="198">Sep</text><text x="536" y="198">Oct</text><text x="592" y="198">Nov</text><text x="645" y="198">Dec</text>
+          </svg>
+          <div class="chart-foot"><span>Revenue is illustrative sample data</span><strong>Current month <span style="color:var(--accent)">₹42.8L</span></strong></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Inventory mix</h2><p>By vehicle category</p></div><button class="icon-btn" aria-label="Inventory mix options" id="mixInfo">···</button></div>
+        <div class="ring-area"><div class="donut" role="img" aria-label="Inventory mix chart"><div class="donut-center"><strong>128</strong><small>vehicles</small></div></div></div>
+        <div class="legend-list">
+          <div class="legend-row"><i class="legend-dot" style="background:var(--accent)"></i>SUVs<strong>52 · 41%</strong></div>
+          <div class="legend-row"><i class="legend-dot" style="background:#7b8490"></i>Sedans<strong>36 · 28%</strong></div>
+          <div class="legend-row"><i class="legend-dot" style="background:#59636e"></i>Hatchbacks<strong>22 · 17%</strong></div>
+          <div class="legend-row"><i class="legend-dot" style="background:#34414b"></i>Others<strong>18 · 14%</strong></div>
+        </div>
+      </article>
+    </section>
+    <section class="card table-card" id="inventory" data-dashboard-view="inventory">
+      <div class="card-head"><div><h2>Recent inventory</h2><p>Latest vehicles added to your showroom</p></div><div class="table-controls" role="group" aria-label="Filter inventory"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="Available">Available</button><button class="filter-tab" data-filter="Reserved">Reserved</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Stock ID</th><th>Price</th><th>Added</th><th>Status</th><th>Enquiries</th><th>Details</th></tr></thead><tbody id="inventoryRows">
+        <tr data-vehicle-id="NM-2841" data-status="Available"><td><div class="vehicle-cell"><span class="vehicle-thumb">▰</span><span><strong>Hyundai Creta SX(O)</strong><small>2021 · Diesel · Automatic</small></span></div></td><td>NM-2841</td><td>₹14.18L</td><td>Today</td><td><span class="badge badge-green">Available</span></td><td>12</td><td><button class="filter-tab" data-open-vehicle="NM-2841">View</button></td></tr>
+        <tr data-vehicle-id="NM-2839" data-status="Reserved"><td><div class="vehicle-cell"><span class="vehicle-thumb">▰</span><span><strong>Maruti Baleno Alpha</strong><small>2022 · Petrol · Automatic</small></span></div></td><td>NM-2839</td><td>₹8.45L</td><td>Yesterday</td><td><span class="badge badge-yellow">Reserved</span></td><td>8</td><td><button class="filter-tab" data-open-vehicle="NM-2839">View</button></td></tr>
+        <tr data-vehicle-id="NM-2837" data-status="Available"><td><div class="vehicle-cell"><span class="vehicle-thumb">▰</span><span><strong>Tata Nexon XZA+</strong><small>2023 · Petrol · Automatic</small></span></div></td><td>NM-2837</td><td>₹10.90L</td><td>18 Dec</td><td><span class="badge badge-green">Available</span></td><td>15</td><td><button class="filter-tab" data-open-vehicle="NM-2837">View</button></td></tr>
+        <tr data-vehicle-id="NM-2834" data-status="Available"><td><div class="vehicle-cell"><span class="vehicle-thumb">▰</span><span><strong>Mahindra Thar LX</strong><small>2021 · Diesel · Automatic</small></span></div></td><td>NM-2834</td><td>₹14.25L</td><td>17 Dec</td><td><span class="badge badge-green">Available</span></td><td>9</td><td><button class="filter-tab" data-open-vehicle="NM-2834">View</button></td></tr>
+        <tr data-vehicle-id="NM-2831" data-status="Reserved"><td><div class="vehicle-cell"><span class="vehicle-thumb">▰</span><span><strong>Kia Seltos HTX</strong><small>2022 · Petrol · Automatic</small></span></div></td><td>NM-2831</td><td>₹14.60L</td><td>16 Dec</td><td><span class="badge badge-yellow">Reserved</span></td><td>6</td><td><button class="filter-tab" data-open-vehicle="NM-2831">View</button></td></tr>
+      </tbody></table><div class="empty" id="emptyInventory">No vehicles match your search.</div></div>
+    </section>
+    <section class="grid bottom-grid" style="margin-top:14px" id="activity" data-dashboard-view="overview">
+      <article class="card">
+        <div class="card-head"><div><h2>Latest activity</h2><p>Recent updates from your team</p></div><a class="filter-tab" href="sales-operations-dashboard.html">Open activity →</a></div>
+        <div class="activity">
+          <div class="activity-item"><span class="activity-icon">♧</span><p><strong>Priya Sharma</strong> enquired about the Hyundai Creta SX(O)<small>New lead · 8 minutes ago</small></p></div>
+          <div class="activity-item"><span class="activity-icon">▣</span><p><strong>Rahul Mehta</strong> confirmed a showroom inspection<small>Appointment · 42 minutes ago</small></p></div>
+          <div class="activity-item"><span class="activity-icon">₹</span><p><strong>NM-2819</strong> marked as sold by A. Kumar<small>Sale completed · 2 hours ago</small></p></div>
+        </div>
+      </article>
+      <article class="card insight" id="focus">
+        <div class="card-head" style="padding:0"><div><h2>Today's focus</h2><p>Quick operational snapshot</p></div></div>
+        <div class="insight-highlight" style="margin-top:14px"><strong>7 appointments</strong><p>awaiting confirmation today</p></div>
+        <div class="insight-list"><div class="insight-line"><span>Follow-ups due</span><strong>12 leads</strong></div><div class="insight-line"><span>Listings to review</span><strong>4 vehicles</strong></div><div class="insight-line"><span>Inspection requests</span><strong>9 new</strong></div></div>
+        <a class="btn btn-primary btn-sm" href="sales-operations-dashboard.html" style="display:inline-flex;align-items:center;margin-top:16px">Go to sales dashboard →</a>
+      </article>
+    </section>
+    <section class="card table-card" id="website-leads" style="margin-top:14px" data-dashboard-view="leads">
+      <div class="card-head"><div><h2>Website leads</h2><p>Buy and sell requests submitted through the website</p></div><span class="badge badge-blue" id="leadDataSource">Sample + browser submissions</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Path</th><th>Request</th><th>Vehicle</th><th>Contact</th><th>Received</th><th></th></tr></thead><tbody id="adminLeadRows"></tbody></table><div class="empty" id="emptyAdminLeads">No website requests yet.</div></div>
+    </section>
+    <section class="card table-card" id="website-appointments" style="margin-top:14px" data-dashboard-view="appointments">
+      <div class="card-head"><div><h2>Appointment & call requests</h2><p>Requests from car pages and the sell-your-car flow</p></div><span class="badge badge-yellow" id="appointmentCount">0 requests</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Request</th><th>Vehicle</th><th>Preferred date / time</th><th>Contact</th><th></th></tr></thead><tbody id="adminAppointmentRows"></tbody></table><div class="empty" id="emptyAdminAppointments">No appointment or callback requests yet.</div></div>
+    </section>
+    <section class="card table-card" id="contact-inbox" style="margin-top:14px" data-dashboard-view="contacts">
+      <div class="card-head"><div><h2>Contact messages</h2><p>Questions sent from the website contact form</p></div><span class="badge badge-blue" id="contactCount">0 messages</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Message</th><th>Email</th><th>Phone</th><th>Received</th><th></th></tr></thead><tbody id="adminContactRows"></tbody></table><div class="empty" id="emptyAdminContacts">No contact messages yet.</div></div>
+    </section>
+    <section class="registration-page" id="vehicleRegistrationPage" data-dashboard-view="register">
+      <div class="register-head"><div><div class="eyebrow">Inventory · New listing</div><h1>Register a vehicle</h1><p>Add a vehicle in a guided flow. Review each extracted detail before saving.</p></div><button class="btn" type="button" id="cancelVehicleRegistration">← Back to inventory</button></div>
+      <div class="wizard-progress" aria-label="Vehicle registration steps">
+        <div class="wizard-progress-step active" data-step-indicator="1"><span>1</span><strong>Photo scan</strong></div>
+        <div class="wizard-progress-step" data-step-indicator="2"><span>2</span><strong>Vehicle details</strong></div>
+        <div class="wizard-progress-step" data-step-indicator="3"><span>3</span><strong>Price & condition</strong></div>
+        <div class="wizard-progress-step" data-step-indicator="4"><span>4</span><strong>Photo gallery</strong></div>
+        <div class="wizard-progress-step" data-step-indicator="5"><span>5</span><strong>Review & publish</strong></div>
+      </div>
+      <form id="vehicleForm" novalidate>
+        <section class="wizard-panel" data-form-step="1">
+          <div class="wizard-intro"><h2>Start with a vehicle photo</h2><p>Upload a clear photo to start the demo vehicle scan. The result is a sample match you can edit.</p></div>
+          <div class="demo-notice"><span>✦</span><div><strong>Demo scan, not live AI recognition</strong>This standalone prototype simulates extraction using sample vehicle data. No image is sent to a service, and every field remains editable.</div></div>
+          <div class="image-drop" id="vehicleImageDrop" style="margin-top:16px">
+            <div class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 5.2 8a2 2 0 0 1 1.9-1.3h9.8A2 2 0 0 1 18.8 8l2.2 5.5V19h-2v-2H5v2H3z"/><path d="M3 13.5h18M7 17h.01M17 17h.01"/><path d="m8 6.7 1-2h6l1 2"/></svg></div>
+            <strong id="vehicleImagePrompt">Choose a clear front or side photo</strong><small style="color:var(--muted)">JPG, PNG or WebP · Uploaded image becomes the main exterior listing photo</small>
+            <input id="vehiclePrimaryPhoto" class="file-input-hidden" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload a primary vehicle photo">
+            <label for="vehiclePrimaryPhoto" class="btn btn-primary" style="margin-top:14px">Choose vehicle photo</label>
+            <img id="vehiclePrimaryPreview" alt="Primary vehicle preview" hidden>
+          </div>
+          <div class="wizard-actions"><span class="wizard-step-count">Step 1 of 5</span><div class="wizard-actions-right"><button class="btn btn-primary" type="button" id="scanVehicleBtn" disabled>✦ Run demo scan</button><button class="btn btn-primary wizard-next" type="button" data-wizard-next disabled>Continue to details →</button></div></div>
+          <p class="scan-status" id="vehicleScanStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section class="wizard-panel" data-form-step="2" hidden>
+          <div class="wizard-intro"><h2>Verify vehicle details</h2><p>Sample scan results are prefilled below. Review and manually correct every field before continuing.</p></div>
+          <div class="demo-notice" style="margin-bottom:14px"><span>✓</span><div><strong id="scanMatchTitle">Sample match ready</strong><span id="scanMatchMessage">These fields are demo values and should be checked against the vehicle.</span></div></div>
+          <section class="form-section"><h3>Vehicle identity</h3><div class="form-grid">
+            <div class="field"><label for="vehicleMake">Make / brand</label><input id="vehicleMake" name="vehicleMake" required placeholder="e.g. Honda"></div>
+            <div class="field"><label for="vehicleModel">Model</label><input id="vehicleModel" name="vehicleModel" required placeholder="e.g. City"></div>
+            <div class="field"><label for="vehicleVariant">Variant / trim</label><input id="vehicleVariant" name="vehicleVariant" required placeholder="e.g. VX 1.5 i-VTEC CVT"></div>
+            <div class="field"><label for="vehicleYear">Manufacturing year</label><input id="vehicleYear" name="vehicleYear" type="number" min="1990" max="2026" required placeholder="2022"></div>
+            <div class="field"><label for="vehicleBody">Body type</label><select id="vehicleBody" name="vehicleBody" required><option value="">Select body type</option><option>SUV</option><option>Hatchback</option><option>Sedan</option><option>MUV</option><option>Coupe</option><option>Other</option></select></div>
+            <div class="field"><label for="vehicleBadge">Listing badge</label><input id="vehicleBadge" name="vehicleBadge" placeholder="e.g. Great price, Low mileage"></div>
+          </div></section>
+          <section class="form-section" style="margin-top:12px"><h3>Vehicle specifications</h3><div class="form-grid">
+            <div class="field"><label for="vehicleKm">Kilometres driven</label><input id="vehicleKm" name="vehicleKm" type="number" min="0" required placeholder="35000"></div>
+            <div class="field"><label for="vehicleFuel">Fuel type</label><select id="vehicleFuel" name="vehicleFuel" required><option value="">Select fuel</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option><option>Hybrid</option></select></div>
+            <div class="field"><label for="vehicleTransmission">Transmission</label><select id="vehicleTransmission" name="vehicleTransmission" required><option value="">Select transmission</option><option>Manual</option><option>Automatic</option></select></div>
+            <div class="field"><label for="vehicleOwners">Number of owners</label><select id="vehicleOwners" name="vehicleOwners" required><option value="">Select ownership</option><option value="1">1st owner</option><option value="2">2nd owner</option><option value="3">3rd owner</option><option value="4">4th owner or more</option></select></div>
+            <div class="field"><label for="vehicleCity">City</label><input id="vehicleCity" name="vehicleCity" required placeholder="Mumbai"></div>
+            <div class="field"><label for="vehicleColour">Exterior colour</label><input id="vehicleColour" name="vehicleColour" placeholder="e.g. Platinum White Pearl"></div>
+            <div class="field"><label for="vehicleRegistration">Registration / RTO</label><input id="vehicleRegistration" name="vehicleRegistration" required placeholder="MH-02"></div>
+            <div class="field"><label for="vehicleSeats">Seats</label><input id="vehicleSeats" name="vehicleSeats" type="number" min="1" max="20" placeholder="5"></div>
+            <div class="field"><label for="vehicleEngine">Engine</label><input id="vehicleEngine" name="vehicleEngine" placeholder="1498 cc, 4-cylinder petrol"></div>
+            <div class="field"><label for="vehiclePower">Power</label><input id="vehiclePower" name="vehiclePower" placeholder="119 bhp @ 6600 rpm"></div>
+            <div class="field"><label for="vehicleTorque">Torque</label><input id="vehicleTorque" name="vehicleTorque" placeholder="145 Nm @ 4300 rpm"></div>
+            <div class="field"><label for="vehicleMileage">Fuel efficiency</label><input id="vehicleMileage" name="vehicleMileage" placeholder="18.4 km/l"></div>
+            <div class="field"><label for="vehicleGears">Gearbox</label><input id="vehicleGears" name="vehicleGears" placeholder="CVT with 7-step paddle shifters"></div>
+            <div class="field"><label for="vehicleDrive">Drivetrain</label><input id="vehicleDrive" name="vehicleDrive" placeholder="Front-wheel drive"></div>
+            <div class="field"><label for="vehicleTank">Fuel tank capacity</label><input id="vehicleTank" name="vehicleTank" placeholder="40 litres"></div>
+            <div class="field"><label for="vehicleBoot">Boot space</label><input id="vehicleBoot" name="vehicleBoot" placeholder="506 litres"></div>
+            <div class="field"><label for="vehicleGround">Ground clearance</label><input id="vehicleGround" name="vehicleGround" placeholder="165 mm"></div>
+          </div></section>
+          <div class="wizard-actions"><button class="btn" type="button" data-wizard-prev>← Back</button><span class="wizard-step-count">Step 2 of 5</span><button class="btn btn-primary" type="button" data-wizard-next>Save details & continue →</button></div>
+        </section>
+        <section class="wizard-panel" data-form-step="3" hidden>
+          <div class="wizard-intro"><h2>Set price and vehicle condition</h2><p>Choose the advertised price, discount and negotiation terms, then complete inspection information.</p></div>
+          <section class="form-section"><h3>Listing price</h3><div class="form-grid">
+            <div class="field"><label for="vehiclePrice">Original listed price (₹)</label><input id="vehiclePrice" name="vehiclePrice" type="number" min="1" required placeholder="e.g. 1240000"></div>
+            <div class="field"><label for="vehicleDiscount">Discount (%)</label><input id="vehicleDiscount" name="vehicleDiscount" type="number" min="0" max="99" placeholder="Optional"></div>
+            <label class="check-field"><input id="vehicleNegotiable" name="vehicleNegotiable" type="checkbox">Price is negotiable</label>
+            <div class="price-preview" id="vehiclePricePreview">Enter an original listed price to preview the selling price.</div>
+          </div></section>
+          <section class="form-section" style="margin-top:12px"><h3>Condition and inspection</h3><div class="form-grid">
+            <div class="field"><label for="conditionExterior">Exterior condition (1–10)</label><input id="conditionExterior" name="conditionExterior" type="number" min="1" max="10" step=".1" placeholder="Optional"></div>
+            <div class="field"><label for="conditionInterior">Interior condition (1–10)</label><input id="conditionInterior" name="conditionInterior" type="number" min="1" max="10" step=".1" placeholder="Optional"></div>
+            <div class="field"><label for="conditionEngine">Engine condition (1–10)</label><input id="conditionEngine" name="conditionEngine" type="number" min="1" max="10" step=".1" placeholder="Optional"></div>
+            <div class="field"><label for="conditionTyres">Tyre condition (1–10)</label><input id="conditionTyres" name="conditionTyres" type="number" min="1" max="10" step=".1" placeholder="Optional"></div>
+          </div><div class="form-grid" style="margin-top:12px">
+            <div class="field"><label for="inspectionEngine">Engine & transmission</label><select id="inspectionEngine" name="inspectionEngine"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionSuspension">Suspension & steering</label><select id="inspectionSuspension" name="inspectionSuspension"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionBrakes">Brakes & tyres</label><select id="inspectionBrakes" name="inspectionBrakes"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionBody">Body panels & paint</label><select id="inspectionBody" name="inspectionBody"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionInterior">Interior & electricals</label><select id="inspectionInterior" name="inspectionInterior"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionAc">AC & cooling</label><select id="inspectionAc" name="inspectionAc"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionDocuments">Documents & RC</label><select id="inspectionDocuments" name="inspectionDocuments"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+            <div class="field"><label for="inspectionRoadTest">Road test</label><select id="inspectionRoadTest" name="inspectionRoadTest"><option value="">Not provided</option><option>Verified</option><option>Pending</option><option>Not checked</option><option>Failed</option></select></div>
+          </div></section>
+          <section class="form-section" style="margin-top:12px"><h3>Features, accessories and ownership</h3>
+            <div class="field"><label for="vehicleFeatures">Features (one per line)</label><textarea id="vehicleFeatures" name="vehicleFeatures" placeholder="Sunroof&#10;Six airbags&#10;Rear parking camera"></textarea></div>
+            <div class="form-grid" style="margin-top:10px">
+              <label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Floor mats">Floor mats</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Mud flaps">Mud flaps</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Seat covers">Seat covers</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Dash camera">Dash camera</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Spare key">Spare key</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Owner’s manual">Owner’s manual</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Tool kit & jack">Tool kit & jack</label><label class="check-field"><input type="checkbox" name="vehicleAccessories" value="Body cover">Body cover</label>
+            </div>
+            <div class="form-grid" style="margin-top:12px"><div class="field"><label for="vehicleInsurance">Insurance / expiry</label><input id="vehicleInsurance" name="vehicleInsurance" placeholder="Comprehensive · valid till Aug 2027"></div><div class="field"><label for="vehicleServiceHistory">Service history</label><input id="vehicleServiceHistory" name="vehicleServiceHistory" placeholder="5 authorised service visits"></div></div>
+          </section>
+          <div class="wizard-actions"><button class="btn" type="button" data-wizard-prev>← Back</button><span class="wizard-step-count">Step 3 of 5</span><button class="btn btn-primary" type="button" data-wizard-next>Save pricing & continue →</button></div>
+        </section>
+        <section class="wizard-panel" data-form-step="4" hidden>
+          <div class="wizard-intro"><h2>Build the vehicle photo gallery</h2><p>Organize clear photos by category. The first uploaded image is already included as the main exterior photo.</p></div>
+          <section class="form-section"><h3>Upload photos by category</h3><div class="form-grid">
+            <div class="field"><label for="vehiclePhotosExterior">Exterior photos</label><input id="vehiclePhotosExterior" data-photo-section="Exterior" type="file" accept="image/*" multiple></div>
+            <div class="field"><label for="vehiclePhotosInterior">Interior photos</label><input id="vehiclePhotosInterior" data-photo-section="Interior" type="file" accept="image/*" multiple></div>
+            <div class="field"><label for="vehiclePhotosTyres">Tyres / wheels photos</label><input id="vehiclePhotosTyres" data-photo-section="Tyres" type="file" accept="image/*" multiple></div>
+            <div class="field"><label for="vehiclePhotosDamage">Damage photos</label><input id="vehiclePhotosDamage" data-photo-section="Damage" type="file" accept="image/*" multiple></div>
+          </div><small style="display:block;margin-top:8px;color:var(--muted)">Images are resized for this browser demo. Review and remove individual photos below.</small>
+          <div id="vehiclePhotoPreview" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px"></div>
+          <div id="vehiclePhotoEmpty" class="scan-status" hidden>No photos yet. Add at least one exterior photo to continue.</div>
+          </section>
+          <div class="wizard-actions"><button class="btn" type="button" data-wizard-prev>← Back</button><span class="wizard-step-count">Step 4 of 5</span><button class="btn btn-primary" type="button" data-wizard-next>Continue to review →</button></div>
+        </section>
+        <section class="wizard-panel" data-form-step="5" hidden>
+          <div class="wizard-intro"><h2>Review listing before publishing</h2><p>Double-check details, selling price and photos. Use Edit to return to any step.</p></div>
+          <div class="review-grid" id="vehicleReview"></div>
+          <div class="wizard-actions"><button class="btn" type="button" data-wizard-prev>← Back</button><span class="wizard-step-count">Step 5 of 5</span><button class="btn btn-primary" type="submit">Publish vehicle listing</button></div>
+        </section>
+      </form>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:9px">Demo mode · Photo matching is simulated with editable sample data · Listing is saved to this browser only.</p>
+    </section>
+    <p data-dashboard-view="overview" style="margin:18px 0 0;text-align:center;color:#69737e;font-size:10px">Independent dashboard demo · Website submissions use this browser's local storage · No backend is connected</p>
+  </main>
+</div>
+<dialog class="modal" id="recordDialog"><div class="modal-head"><h2 id="recordTitle">Website request details</h2><button class="icon-btn" type="button" data-close-record aria-label="Close details">×</button></div><div class="modal-body" id="recordDetails"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+const viewLabels = { overview: 'KPI dashboard', inventory: 'Vehicle inventory', leads: 'Website leads', appointments: 'Appointments', contacts: 'Contact inbox', analytics: 'Analytics', register: 'Register a vehicle' };
+function showDashboardView(view, updateHash = true) {
+  if (!(view in viewLabels)) view = 'overview';
+  document.querySelectorAll('[data-dashboard-view]').forEach(section => {
+    section.hidden = section.dataset.dashboardView !== view;
+  });
+  document.querySelectorAll('.sidebar .nav a[href^="#view-"]:not(#registerVehicleNav)').forEach(link => {
+    link.classList.toggle('active', link.hash === '#view-' + view);
+  });
+  document.getElementById('registerVehicleNav').classList.toggle('active', view === 'register');
+  document.querySelector('.breadcrumb').textContent = 'Workspace / ' + viewLabels[view];
+  document.body.classList.toggle('register-mode', view === 'register');
+  if (updateHash && location.hash !== '#view-' + view) history.replaceState(null, '', '#view-' + view);
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.sidebar .nav a[href^="#view-"]:not(#registerVehicleNav)').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  showDashboardView(link.hash.slice('#view-'.length));
+}));
+window.addEventListener('hashchange', () => showDashboardView(location.hash.slice('#view-'.length), false));
+showDashboardView(location.hash.slice('#view-'.length), false);
+document.getElementById('noticeBtn').addEventListener('click', () => showToast('You are all caught up on notifications.'));
+document.getElementById('helpBtn').addEventListener('click', () => showToast('Help center is a demo placeholder.'));
+document.getElementById('exportBtn').addEventListener('click', () => showToast('Report export is not connected in this demo.'));
+document.getElementById('mixInfo').addEventListener('click', () => showToast('Inventory mix uses sample vehicle data.'));
+const storageKey = 'nocturne.dashboard.intakes.v1';
+const vehicleStorageKey = 'nocturne.dashboard.vehicles.v1';
+let storageWarningShown = false;
+function readStoredArray(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const value = JSON.parse(raw);
+    if (!Array.isArray(value)) throw new Error('Stored dashboard data must be an array.');
+    return value;
+  } catch (error) {
+    if (!storageWarningShown) {
+      storageWarningShown = true;
+      showToast('Browser storage is unavailable or invalid. Serve Website and Dashbaord from the same local origin to share submissions.');
+    }
+    return [];
+  }
+}
+const sampleIntakes = [
+  { id: 'SAMPLE-BUY-101', kind: 'buyer', sourcePath: 'buy', sourceForm: 'Car appointment · test drive', createdAt: '2026-12-20T08:20:00.000Z', status: 'New', customer: { name: 'Priya Sharma', phone: '+91 98765 43210', email: 'priya.sharma@example.com', city: 'Mumbai', area: 'Andheri West' }, vehicle: { listingId: 'hyundai-creta-sxo-2021', make: 'Hyundai', model: 'Creta', variant: 'SX(O) 1.5 CRDi AT', year: 2021, kilometres: 38500, fuel: 'Diesel', transmission: 'Automatic', owners: 1, listedPrice: '₹14.18 Lakh' }, appointment: { date: '2026-12-22', slot: '11:30 AM', visitType: 'Test drive at showroom' }, photos: [], isSample: true },
+  { id: 'SAMPLE-SELL-102', kind: 'seller', sourcePath: 'sell', sourceForm: 'Sell your car · inspection request', createdAt: '2026-12-20T07:45:00.000Z', status: 'New', customer: { name: 'Sameer Shah', phone: '+91 98200 11223', email: 'sameer.shah@example.com', city: 'Mumbai', area: 'Bandra West' }, vehicle: { make: 'Honda', model: 'City', variant: 'VX CVT', year: 2020, registration: 'MH 02 AB 2468', kilometres: 41800, fuel: 'Petrol', transmission: 'Automatic', owners: 1, expectedPrice: '₹10,50,000' }, appointment: { date: '2026-12-23', slot: '2:30 PM', mode: 'Doorstep inspection', address: 'Bandra West, Mumbai' }, photos: [], isSample: true },
+  { id: 'SAMPLE-CALL-103', kind: 'callback', sourcePath: 'car-details', sourceForm: 'Request a call back', createdAt: '2026-12-20T06:55:00.000Z', status: 'New', customer: { name: 'Arjun Nair', phone: '+91 98220 33445', email: '', city: 'Pune', area: '' }, vehicle: { listingId: 'tata-nexon-xzaplus-2023', make: 'Tata', model: 'Nexon', variant: 'XZA+ 1.2 Revotron AMT', year: 2023, listedPrice: '₹10.90 Lakh' }, appointment: { callbackTime: 'Afternoon' }, photos: [], isSample: true },
+  { id: 'SAMPLE-CONTACT-104', kind: 'contact', sourcePath: 'contact', sourceForm: 'Contact us · message', createdAt: '2026-12-20T05:30:00.000Z', status: 'New', customer: { name: 'Meera Iyer', phone: '+91 98400 77889', email: 'meera.iyer@example.com', city: 'Chennai', area: '' }, message: 'Could you share the inspection report and available finance options for the Seltos?', photos: [], isSample: true }
+];
+let intakes = [];
+let leadRecords = [];
+let appointmentRecords = [];
+let contactRecords = [];
+function intakeLabel(record) {
+  return ({ buyer: 'Buy enquiry', seller: 'Sell request', callback: 'Call-back request', appointment: 'Appointment request', contact: 'Contact message' })[record.kind] || 'Website request';
+}
+function vehicleLabel(vehicle) {
+  if (!vehicle) return '—';
+  return [vehicle.year, vehicle.make, vehicle.model, vehicle.variant].filter(Boolean).join(' ');
+}
+function dateLabel(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+}
+function appendCell(row, value) {
+  const cell = document.createElement('td');
+  cell.textContent = value || '—';
+  row.append(cell);
+  return cell;
+}
+function appendAction(row, label, datasetName, id) {
+  const cell = document.createElement('td');
+  const button = document.createElement('button');
+  button.className = 'filter-tab';
+  button.textContent = label;
+  button.dataset[datasetName] = id;
+  cell.append(button);
+  row.append(cell);
+}
+function renderIntakeRows(targetId, records, emptyId, columns) {
+  const body = document.getElementById(targetId);
+  body.replaceChildren();
+  records.forEach(record => {
+    const row = document.createElement('tr');
+    columns(record, row);
+    appendAction(row, 'View details', 'openRecord', record.id);
+    body.append(row);
+  });
+  document.getElementById(emptyId).style.display = records.length ? 'none' : 'block';
+}
+function refreshIntakes() {
+  intakes = [...readStoredArray(storageKey), ...sampleIntakes].sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+  leadRecords = intakes.filter(record => ['buyer', 'seller', 'appointment', 'callback'].includes(record.kind));
+  appointmentRecords = intakes.filter(record => ['appointment', 'callback'].includes(record.kind) || (record.appointment && (record.appointment.date || record.appointment.callbackTime || record.appointment.slot)));
+  contactRecords = intakes.filter(record => record.kind === 'contact');
+  renderIntakeRows('adminLeadRows', leadRecords, 'emptyAdminLeads', (record, row) => {
+    appendCell(row, record.customer && record.customer.name);
+    appendCell(row, record.sourcePath === 'sell' ? 'Sell your car' : 'Buy a car');
+    appendCell(row, intakeLabel(record));
+    appendCell(row, vehicleLabel(record.vehicle));
+    appendCell(row, record.customer && record.customer.phone);
+    appendCell(row, dateLabel(record.createdAt));
+  });
+  renderIntakeRows('adminAppointmentRows', appointmentRecords, 'emptyAdminAppointments', (record, row) => {
+    appendCell(row, record.customer && record.customer.name);
+    appendCell(row, intakeLabel(record));
+    appendCell(row, vehicleLabel(record.vehicle));
+    appendCell(row, [record.appointment && record.appointment.date, record.appointment && record.appointment.slot, record.appointment && record.appointment.callbackTime].filter(Boolean).join(' · '));
+    appendCell(row, record.customer && record.customer.phone);
+  });
+  renderIntakeRows('adminContactRows', contactRecords, 'emptyAdminContacts', (record, row) => {
+    appendCell(row, record.customer && record.customer.name);
+    appendCell(row, record.message);
+    appendCell(row, record.customer && record.customer.email);
+    appendCell(row, record.customer && record.customer.phone);
+    appendCell(row, dateLabel(record.createdAt));
+  });
+  document.getElementById('leadNavCount').textContent = String(leadRecords.length);
+  document.getElementById('appointmentCount').textContent = appointmentRecords.length + ' requests';
+  document.getElementById('contactCount').textContent = contactRecords.length + ' messages';
+}
+refreshIntakes();
+window.addEventListener('storage', event => {
+  if (event.key === storageKey) refreshIntakes();
+});
+function addDetailPair(list, label, value) {
+  if (!value) return;
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'display:grid;grid-template-columns:130px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)';
+  const key = document.createElement('strong');
+  key.style.cssText = 'color:var(--muted);font-size:11px;font-weight:500';
+  key.textContent = label;
+  const content = document.createElement('span');
+  content.style.cssText = 'font-size:11px;overflow-wrap:anywhere';
+  content.textContent = value;
+  wrapper.append(key, content);
+  list.append(wrapper);
+}
+const recordDialog = document.getElementById('recordDialog');
+function showRecord(record) {
+  if (!record) return;
+  document.getElementById('recordTitle').textContent = intakeLabel(record) + ' · ' + record.id;
+  const details = document.getElementById('recordDetails');
+  details.replaceChildren();
+  const list = document.createElement('div');
+  addDetailPair(list, 'Source form', record.sourceForm);
+  addDetailPair(list, 'Lead path', record.sourcePath === 'sell' ? 'Sell your car' : record.sourcePath === 'contact' ? 'Contact us' : 'Buy a car');
+  addDetailPair(list, 'Received', dateLabel(record.createdAt));
+  addDetailPair(list, 'Status', record.status || 'New');
+  addDetailPair(list, 'Customer', record.customer && record.customer.name);
+  addDetailPair(list, 'Phone', record.customer && record.customer.phone);
+  addDetailPair(list, 'Email', record.customer && record.customer.email);
+  addDetailPair(list, 'City / area', [record.customer && record.customer.city, record.customer && record.customer.area].filter(Boolean).join(' · '));
+  addDetailPair(list, 'Message', record.message);
+  if (record.vehicle) {
+    addDetailPair(list, 'Vehicle', vehicleLabel(record.vehicle));
+    addDetailPair(list, 'Registration', record.vehicle.registration);
+    addDetailPair(list, 'Kilometres', record.vehicle.kilometres);
+    addDetailPair(list, 'Fuel / transmission', [record.vehicle.fuel, record.vehicle.transmission].filter(Boolean).join(' · '));
+    addDetailPair(list, 'Ownership', record.vehicle.owners && record.vehicle.owners + ' owner(s)');
+    addDetailPair(list, 'Price', record.vehicle.expectedPrice || record.vehicle.listedPrice);
+    if (record.vehicle.listingId && /^[a-z0-9-]+$/i.test(record.vehicle.listingId)) {
+      const link = document.createElement('a');
+      link.href = '../Website/03-car-details.html#/car/' + record.vehicle.listingId;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'btn btn-sm';
+      link.style.cssText = 'display:inline-flex;align-items:center;margin-top:10px';
+      link.textContent = 'Open full vehicle listing';
+      details.append(link);
+    }
+  }
+  if (record.appointment) {
+    addDetailPair(list, 'Appointment date', record.appointment.date);
+    addDetailPair(list, 'Time slot', record.appointment.slot);
+    addDetailPair(list, 'Visit / inspection', record.appointment.visitType || record.appointment.mode);
+    addDetailPair(list, 'Callback time', record.appointment.callbackTime);
+    addDetailPair(list, 'Address', record.appointment.address);
+  }
+  details.append(list);
+  const photos = Array.isArray(record.photos) ? record.photos.filter(photo => photo && /^data:image\/(jpeg|png|webp);base64,/i.test(photo.dataUrl || '')) : [];
+  if (photos.length) {
+    const gallery = document.createElement('div');
+    gallery.className = 'grid';
+    gallery.style.cssText = 'grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px';
+    photos.forEach(photo => {
+      const figure = document.createElement('figure');
+      figure.style.cssText = 'margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel2)';
+      const image = document.createElement('img');
+      image.src = photo.dataUrl;
+      image.alt = photo.section + ' photo: ' + photo.name;
+      image.style.cssText = 'width:100%;height:90px;object-fit:cover';
+      const caption = document.createElement('figcaption');
+      caption.style.cssText = 'padding:6px;color:var(--muted);font-size:9px';
+      caption.textContent = (photo.section || 'Vehicle') + ' · ' + photo.name;
+      figure.append(image, caption);
+      gallery.append(figure);
+    });
+    details.append(gallery);
+  } else if (record.kind === 'seller') {
+    const note = document.createElement('p');
+    note.className = 'muted';
+    note.textContent = 'No photos were included with this request.';
+    details.append(note);
+  }
+  recordDialog.showModal();
+}
+document.body.addEventListener('click', event => {
+  const button = event.target.closest('[data-open-record]');
+  if (button) showRecord(intakes.find(record => record.id === button.dataset.openRecord));
+});
+recordDialog.querySelectorAll('[data-close-record]').forEach(button => button.addEventListener('click', () => recordDialog.close()));
+const sampleVehicles = {
+  'NM-2841': { id: 'NM-2841', name: 'Hyundai Creta SX(O)', make: 'Hyundai', model: 'Creta', variant: 'SX(O) 1.5 CRDi AT', year: 2021, kilometres: 38500, fuel: 'Diesel', transmission: 'Automatic', owners: 1, city: 'Mumbai', registration: 'MH-02', price: '₹14.18 Lakh', photos: [] },
+  'NM-2839': { id: 'NM-2839', name: 'Maruti Baleno Alpha', make: 'Maruti Suzuki', model: 'Baleno', variant: 'Alpha 1.2 AGS', year: 2022, kilometres: 18200, fuel: 'Petrol', transmission: 'Automatic', owners: 1, city: 'Pune', registration: 'MH-12', price: '₹8.45 Lakh', photos: [] },
+  'NM-2837': { id: 'NM-2837', name: 'Tata Nexon XZA+', make: 'Tata', model: 'Nexon', variant: 'XZA+ 1.2 Revotron AMT', year: 2023, kilometres: 12400, fuel: 'Petrol', transmission: 'Automatic', owners: 1, city: 'Bengaluru', registration: 'KA-03', price: '₹10.90 Lakh', photos: [] },
+  'NM-2834': { id: 'NM-2834', name: 'Mahindra Thar LX', make: 'Mahindra', model: 'Thar', variant: 'LX Hard Top Diesel AT 4WD', year: 2021, kilometres: 41000, fuel: 'Diesel', transmission: 'Automatic', owners: 2, city: 'Delhi', registration: 'DL-08', price: '₹14.25 Lakh', photos: [] },
+  'NM-2831': { id: 'NM-2831', name: 'Kia Seltos HTX', make: 'Kia', model: 'Seltos', variant: 'HTX 1.5 IVT', year: 2022, kilometres: 22600, fuel: 'Petrol', transmission: 'Automatic', owners: 1, city: 'Chennai', registration: 'TN-09', price: '₹14.60 Lakh', photos: [] }
+};
+function showVehicle(vehicle) {
+  if (!vehicle) return;
+  document.getElementById('recordTitle').textContent = vehicle.name + ' · ' + vehicle.id;
+  const details = document.getElementById('recordDetails');
+  details.replaceChildren();
+  const list = document.createElement('div');
+  const salePrice = vehicle.discountPercent ? Math.round(Number(vehicle.priceValue) * (100 - Number(vehicle.discountPercent)) / 100) : Number(vehicle.priceValue);
+  [
+    ['Make / model', [vehicle.make, vehicle.model].filter(Boolean).join(' ')], ['Variant', vehicle.variant], ['Year', vehicle.year],
+    ['Listed price', vehicle.discountPercent ? vehicle.price : (vehicle.priceValue ? '₹' + Number(vehicle.priceValue).toLocaleString('en-IN') : vehicle.price)],
+    ['Selling price', vehicle.discountPercent && vehicle.priceValue ? '₹' + salePrice.toLocaleString('en-IN') : ''],
+    ['Discount', vehicle.discountPercent ? vehicle.discountPercent + '% OFF' : ''], ['Price terms', vehicle.negotiable ? 'Negotiable' : ''],
+    ['Kilometres driven', vehicle.kilometres && Number(vehicle.kilometres).toLocaleString('en-IN') + ' km'], ['Fuel', vehicle.fuel], ['Transmission', vehicle.transmission],
+    ['Body type', vehicle.body], ['Ownership', vehicle.owners && vehicle.owners + ' owner(s)'], ['City', vehicle.city], ['Registration / RTO', vehicle.registration],
+    ['Colour', vehicle.colour], ['Listing badge', vehicle.badge], ['Engine', vehicle.engine], ['Power', vehicle.power], ['Torque', vehicle.torque],
+    ['Fuel efficiency', vehicle.mileage], ['Seats', vehicle.seats], ['Fuel tank', vehicle.tank], ['Gearbox', vehicle.gears],
+    ['Drivetrain', vehicle.drive], ['Boot space', vehicle.boot], ['Ground clearance', vehicle.ground], ['Status', vehicle.status || 'Available']
+  ].forEach(([label, value]) => addDetailPair(list, label, value));
+  if (Array.isArray(vehicle.features) && vehicle.features.length) addDetailPair(list, 'Features', vehicle.features.join(' · '));
+  if (Array.isArray(vehicle.conditionScores) && vehicle.conditionScores.length) addDetailPair(list, 'Condition scores', vehicle.conditionScores.map(item => item.area + ': ' + item.score + '/10').join(' · '));
+  if (Array.isArray(vehicle.inspection) && vehicle.inspection.length) addDetailPair(list, 'Inspection', vehicle.inspection.map(item => item.area + ': ' + item.status).join(' · '));
+  if (Array.isArray(vehicle.accessories) && vehicle.accessories.length) addDetailPair(list, 'Accessories included', vehicle.accessories.join(' · '));
+  addDetailPair(list, 'Insurance', vehicle.insurance);
+  addDetailPair(list, 'Service history', vehicle.serviceHistory);
+  details.append(list);
+  const photos = Array.isArray(vehicle.photos) ? vehicle.photos.filter(photo => photo && /^data:image\/(jpeg|png|webp);base64,/i.test(photo.dataUrl || '')) : [];
+  if (photos.length) {
+    const gallery = document.createElement('div');
+    gallery.className = 'grid';
+    gallery.style.cssText = 'grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px';
+    photos.forEach(photo => {
+      const image = document.createElement('img');
+      image.src = photo.dataUrl;
+      image.alt = photo.name || vehicle.name + ' photo';
+      image.style.cssText = 'width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line)';
+      const figure = document.createElement('figure');
+      figure.style.cssText = 'margin:0;min-width:0';
+      figure.append(image);
+      const caption = document.createElement('figcaption');
+      caption.textContent = [photo.section, photo.name].filter(Boolean).join(' · ') || 'Vehicle photo';
+      caption.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:9px;padding-top:4px';
+      figure.append(caption);
+      gallery.append(figure);
+    });
+    details.append(gallery);
+  }
+  recordDialog.showModal();
+}
+document.getElementById('inventoryRows').addEventListener('click', event => {
+  const button = event.target.closest('[data-open-vehicle]');
+  if (!button) return;
+  const id = button.dataset.openVehicle;
+  const vehicles = readStoredArray(vehicleStorageKey);
+  showVehicle(vehicles.find(vehicle => vehicle.id === id) || sampleVehicles[id]);
+});
+function compressPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the selected photo.'));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error('The selected file is not a readable image.'));
+      image.onload = () => {
+        const scale = Math.min(1, 900 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve({ name: file.name, dataUrl: canvas.toDataURL('image/jpeg', 0.72) });
+      };
+      image.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+let selectedVehiclePhotos = [];
+let currentWizardStep = 1;
+let demoScanCompleted = false;
+let scanRequest = 0;
+function renderVehiclePhotoPreview() {
+  const preview = document.getElementById('vehiclePhotoPreview');
+  if (!preview) return;
+  preview.replaceChildren();
+  selectedVehiclePhotos.forEach((photo, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'photo-tile';
+    const image = document.createElement('img');
+    image.src = photo.dataUrl;
+    image.alt = photo.name;
+    image.title = photo.name;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'photo-remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove ' + photo.name);
+    remove.addEventListener('click', () => {
+      selectedVehiclePhotos.splice(index, 1);
+      renderVehiclePhotoPreview();
+    });
+    tile.append(image, remove);
+    const caption = document.createElement('small');
+    caption.textContent = [photo.section, photo.name].filter(Boolean).join(' · ');
+    caption.style.cssText = 'display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:8px;padding-top:3px';
+    tile.append(caption);
+    preview.append(tile);
+  });
+  const empty = document.getElementById('vehiclePhotoEmpty');
+  const hasExterior = selectedVehiclePhotos.some(photo => photo.section === 'Exterior');
+  if (empty) {
+    empty.hidden = hasExterior;
+    empty.textContent = selectedVehiclePhotos.length ? 'Add at least one exterior photo to continue.' : 'No photos yet. Add at least one exterior photo to continue.';
+  }
+  const next = document.querySelector('[data-form-step="4"] [data-wizard-next]');
+  if (next) next.disabled = !hasExterior;
+}
+document.getElementById('vehiclePrimaryPhoto').addEventListener('change', async event => {
+  const file = event.currentTarget.files[0];
+  if (!file) return;
+  scanRequest++;
+  demoScanCompleted = false;
+  document.querySelector('[data-form-step="1"] [data-wizard-next]').disabled = true;
+  const status = document.getElementById('vehicleScanStatus');
+  status.className = 'scan-status';
+  status.textContent = 'Preparing image for the demo scan…';
+  try {
+    const photo = await compressPhoto(file);
+    selectedVehiclePhotos = selectedVehiclePhotos.filter(item => !item.isPrimary);
+    selectedVehiclePhotos.unshift({ ...photo, section: 'Exterior', isPrimary: true });
+    const preview = document.getElementById('vehiclePrimaryPreview');
+    preview.src = photo.dataUrl;
+    preview.hidden = false;
+    document.getElementById('vehicleImagePrompt').textContent = file.name;
+    document.getElementById('vehicleImageDrop').classList.add('has-image');
+    document.getElementById('scanVehicleBtn').disabled = false;
+    document.querySelector('[data-form-step="1"] [data-wizard-next]').disabled = !demoScanCompleted;
+    demoScanCompleted = false;
+    status.textContent = 'Photo ready. Run the demo scan to prefill editable sample vehicle details.';
+    status.classList.remove('success');
+    renderVehiclePhotoPreview();
+  } catch (error) {
+    event.currentTarget.value = '';
+    document.getElementById('scanVehicleBtn').disabled = !selectedVehiclePhotos.some(photo => photo.isPrimary);
+    status.textContent = error.message || 'Could not load this vehicle photo.';
+    status.classList.add('error');
+  }
+});
+const vehicleImageDrop = document.getElementById('vehicleImageDrop');
+vehicleImageDrop.addEventListener('dragover', event => {
+  event.preventDefault();
+  vehicleImageDrop.classList.add('drag-over');
+});
+vehicleImageDrop.addEventListener('dragleave', event => {
+  if (!vehicleImageDrop.contains(event.relatedTarget)) vehicleImageDrop.classList.remove('drag-over');
+});
+vehicleImageDrop.addEventListener('drop', event => {
+  event.preventDefault();
+  vehicleImageDrop.classList.remove('drag-over');
+  const file = [...event.dataTransfer.files].find(item => item.type.startsWith('image/'));
+  if (!file) {
+    const status = document.getElementById('vehicleScanStatus');
+    status.textContent = 'Drop an image file to continue.';
+    status.className = 'scan-status error';
+    return;
+  }
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  const input = document.getElementById('vehiclePrimaryPhoto');
+  input.files = transfer.files;
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+});
+document.querySelectorAll('[data-photo-section]').forEach(input => input.addEventListener('change', async event => {
+  try {
+    const section = event.currentTarget.dataset.photoSection;
+    const newPhotos = await Promise.all([...event.currentTarget.files].map(compressPhoto));
+    selectedVehiclePhotos.push(...newPhotos.map(photo => ({ ...photo, section })));
+    event.currentTarget.value = '';
+    renderVehiclePhotoPreview();
+  } catch (error) {
+    showToast(error.message || 'Could not preview the selected vehicle photos.');
+  }
+}));
+document.getElementById('scanVehicleBtn').addEventListener('click', () => {
+  if (!selectedVehiclePhotos.some(photo => photo.isPrimary)) {
+    const status = document.getElementById('vehicleScanStatus');
+    status.textContent = 'Upload the vehicle photo before running the demo scan.';
+    status.className = 'scan-status error';
+    return;
+  }
+  const button = document.getElementById('scanVehicleBtn');
+  const status = document.getElementById('vehicleScanStatus');
+  const request = ++scanRequest;
+  button.disabled = true;
+  status.className = 'scan-status';
+  status.textContent = 'Simulating image match and preparing sample vehicle details…';
+  setTimeout(() => {
+    if (request !== scanRequest) return;
+    const sample = {
+      vehicleMake: 'Hyundai', vehicleModel: 'Creta', vehicleVariant: 'SX(O) 1.5 CRDi AT',
+      vehicleYear: '2021', vehicleBody: 'SUV', vehicleBadge: 'Great price',
+      vehicleKm: '38500', vehicleFuel: 'Diesel', vehicleTransmission: 'Automatic',
+      vehicleOwners: '1', vehicleCity: 'Mumbai', vehicleColour: 'Titan Grey',
+      vehicleRegistration: 'MH-02', vehicleSeats: '5',
+      vehicleEngine: '1493 cc, 4-cylinder turbo-diesel', vehiclePower: '114 bhp @ 4000 rpm',
+      vehicleTorque: '250 Nm @ 1500–2750 rpm', vehicleMileage: '18.5 km/l',
+      vehicleGears: '6-speed torque-converter automatic', vehicleDrive: 'Front-wheel drive',
+      vehicleTank: '50 litres', vehicleBoot: '433 litres', vehicleGround: '190 mm'
+    };
+    const form = document.getElementById('vehicleForm');
+    Object.entries(sample).forEach(([name, value]) => { form.elements.namedItem(name).value = value; });
+    document.getElementById('scanMatchTitle').textContent = 'Demo match: 2021 Hyundai Creta SX(O)';
+    document.getElementById('scanMatchMessage').textContent = 'Sample match only · review every extracted field and edit as needed.';
+    demoScanCompleted = true;
+    button.disabled = false;
+    document.querySelector('[data-form-step="1"] [data-wizard-next]').disabled = false;
+    status.textContent = 'Demo scan complete. Sample vehicle details are ready to review.';
+    status.className = 'scan-status success';
+  }, 700);
+});
+function setWizardStep(step) {
+  currentWizardStep = Math.min(5, Math.max(1, step));
+  document.querySelectorAll('[data-form-step]').forEach(panel => {
+    panel.hidden = Number(panel.dataset.formStep) !== currentWizardStep;
+  });
+  document.querySelectorAll('[data-step-indicator]').forEach(indicator => {
+    const index = Number(indicator.dataset.stepIndicator);
+    indicator.classList.toggle('active', index === currentWizardStep);
+    indicator.classList.toggle('complete', index < currentWizardStep);
+  });
+  if (currentWizardStep === 5) renderVehicleReview();
+  window.scrollTo(0, 0);
+}
+function validateWizardStep(step) {
+  const status = document.getElementById('vehicleScanStatus');
+  if (step === 1 && (!demoScanCompleted || !selectedVehiclePhotos.some(photo => photo.isPrimary))) {
+    status.textContent = 'Upload a vehicle photo and run the demo scan before continuing.';
+    status.className = 'scan-status error';
+    return false;
+  }
+  if (step === 4 && !selectedVehiclePhotos.some(photo => photo.section === 'Exterior')) {
+    document.getElementById('vehiclePhotoEmpty').hidden = false;
+    document.getElementById('vehiclePhotoEmpty').textContent = 'Add at least one exterior photo to continue.';
+    return false;
+  }
+  const invalid = [...document.querySelectorAll('[data-form-step="' + step + '"] [required]')].find(field => !field.checkValidity());
+  if (invalid) {
+    invalid.reportValidity();
+    return false;
+  }
+  return true;
+}
+document.getElementById('vehicleForm').addEventListener('click', event => {
+  const next = event.target.closest('[data-wizard-next]');
+  const previous = event.target.closest('[data-wizard-prev]');
+  const edit = event.target.closest('[data-review-step]');
+  if (next && validateWizardStep(currentWizardStep)) setWizardStep(currentWizardStep + 1);
+  else if (previous) setWizardStep(currentWizardStep - 1);
+  else if (edit) setWizardStep(Number(edit.dataset.reviewStep));
+});
+function reviewCard(title, step, rows) {
+  const card = document.createElement('article');
+  card.className = 'review-card';
+  const heading = document.createElement('h3');
+  const label = document.createElement('span');
+  label.textContent = title;
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.dataset.reviewStep = String(step);
+  edit.textContent = 'Edit';
+  heading.append(label, edit);
+  card.append(heading);
+  rows.forEach(([key, value]) => {
+    if (!value) return;
+    const row = document.createElement('div');
+    row.className = 'review-line';
+    const name = document.createElement('span');
+    name.textContent = key;
+    const detail = document.createElement('strong');
+    detail.textContent = value;
+    row.append(name, detail);
+    card.append(row);
+  });
+  return card;
+}
+function renderVehicleReview() {
+  const form = document.getElementById('vehicleForm');
+  const value = name => form.elements.namedItem(name).value.trim();
+  const originalPrice = Number(value('vehiclePrice'));
+  const discount = Number(value('vehicleDiscount')) || 0;
+  const salePrice = Math.round(originalPrice * (100 - discount) / 100);
+  const title = [value('vehicleYear'), value('vehicleMake'), value('vehicleModel'), value('vehicleVariant')].filter(Boolean).join(' ');
+  const review = document.getElementById('vehicleReview');
+  review.replaceChildren();
+  review.append(reviewCard('Vehicle details', 2, [
+    ['Listing title', title], ['Body type', value('vehicleBody')], ['Odometer', value('vehicleKm') && Number(value('vehicleKm')).toLocaleString('en-IN') + ' km'],
+    ['Fuel / transmission', [value('vehicleFuel'), value('vehicleTransmission')].filter(Boolean).join(' · ')],
+    ['Ownership', value('vehicleOwners') && value('vehicleOwners') + (value('vehicleOwners') === '1' ? 'st owner' : ' owners')],
+    ['City / RTO', [value('vehicleCity'), value('vehicleRegistration')].filter(Boolean).join(' · ')],
+    ['Colour', value('vehicleColour')], ['Engine', value('vehicleEngine')], ['Power / torque', [value('vehiclePower'), value('vehicleTorque')].filter(Boolean).join(' · ')],
+    ['Efficiency / seats', [value('vehicleMileage'), value('vehicleSeats') && value('vehicleSeats') + ' seats'].filter(Boolean).join(' · ')],
+    ['Gearbox / drive', [value('vehicleGears'), value('vehicleDrive')].filter(Boolean).join(' · ')],
+    ['Tank / boot / clearance', [value('vehicleTank'), value('vehicleBoot'), value('vehicleGround')].filter(Boolean).join(' · ')]
+  ]));
+  review.append(reviewCard('Pricing', 3, [
+    ['Selling price', originalPrice ? '₹' + salePrice.toLocaleString('en-IN') : ''],
+    ['Original price', discount ? '₹' + originalPrice.toLocaleString('en-IN') : ''],
+    ['Discount', discount ? discount + '% OFF' : 'No discount'],
+    ['Price terms', form.elements.vehicleNegotiable.checked ? 'Negotiable' : 'Fixed asking price']
+  ]));
+  const conditionScores = [['Exterior', 'conditionExterior'], ['Interior', 'conditionInterior'], ['Engine', 'conditionEngine'], ['Tyres', 'conditionTyres']]
+    .map(([label, name]) => value(name) && label + ' ' + value(name) + '/10').filter(Boolean);
+  const inspectionNames = [['Engine & transmission', 'inspectionEngine'], ['Suspension & steering', 'inspectionSuspension'], ['Brakes & tyres', 'inspectionBrakes'], ['Body panels & paint', 'inspectionBody'], ['Interior & electricals', 'inspectionInterior'], ['AC & cooling', 'inspectionAc'], ['Documents & RC', 'inspectionDocuments'], ['Road test', 'inspectionRoadTest']];
+  const inspection = inspectionNames.map(([label, name]) => value(name) && label + ': ' + value(name)).filter(Boolean);
+  const accessories = [...form.querySelectorAll('input[name="vehicleAccessories"]:checked')].map(input => input.value);
+  review.append(reviewCard('Condition & listing', 3, [
+    ['Condition scores', conditionScores.join(' · ')],
+    ['Inspection', inspection.join(' · ')],
+    ['Features', value('vehicleFeatures').split(/\r?\n/).map(item => item.trim()).filter(Boolean).join(' · ')],
+    ['Accessories', accessories.join(' · ')], ['Insurance', value('vehicleInsurance')], ['Service history', value('vehicleServiceHistory')]
+  ]));
+  const photoCard = reviewCard('Photo gallery', 4, [['Photos', selectedVehiclePhotos.length + ' uploaded']]);
+  const photoGrid = document.createElement('div');
+  photoGrid.className = 'review-photo-grid';
+  selectedVehiclePhotos.forEach(photo => {
+    const item = document.createElement('div');
+    const image = document.createElement('img');
+    image.src = photo.dataUrl;
+    image.alt = [photo.section, photo.name].filter(Boolean).join(' photo: ');
+    const caption = document.createElement('small');
+    caption.textContent = [photo.section, photo.name].filter(Boolean).join(' · ');
+    item.append(image, caption);
+    photoGrid.append(item);
+  });
+  photoCard.append(photoGrid);
+  review.append(photoCard);
+}
+function updateVehiclePricePreview() {
+  const original = Number(document.getElementById('vehiclePrice').value);
+  const discount = Math.min(99, Math.max(0, Number(document.getElementById('vehicleDiscount').value) || 0));
+  document.getElementById('vehiclePricePreview').textContent = original > 0
+    ? 'Selling price: ₹' + Math.round(original * (100 - discount) / 100).toLocaleString('en-IN') + (discount ? ' · ' + discount + '% off original price' : '')
+    : 'Enter an original listed price to preview the selling price.';
+}
+document.getElementById('vehiclePrice').addEventListener('input', updateVehiclePricePreview);
+document.getElementById('vehicleDiscount').addEventListener('input', updateVehiclePricePreview);
+function createVehicleRow(vehicle, addedLabel) {
+  const row = document.createElement('tr');
+  row.dataset.vehicleId = vehicle.id;
+  row.dataset.status = vehicle.status || 'Available';
+  const vehicleCell = document.createElement('td');
+  const vehicleWrap = document.createElement('span');
+  vehicleWrap.className = 'vehicle-cell';
+  const thumb = document.createElement('span');
+  thumb.className = 'vehicle-thumb';
+  const primaryPhoto = Array.isArray(vehicle.photos) && vehicle.photos.find(photo => photo.isPrimary) || vehicle.photos && vehicle.photos[0];
+  if (primaryPhoto && /^data:image\/(jpeg|png|webp);base64,/i.test(primaryPhoto.dataUrl || '')) {
+    const image = document.createElement('img');
+    image.src = primaryPhoto.dataUrl;
+    image.alt = vehicle.name + ' main photo';
+    thumb.append(image);
+  } else {
+    thumb.textContent = '▰';
+  }
+  const info = document.createElement('span');
+  const title = document.createElement('strong');
+  title.textContent = vehicle.name || [vehicle.make, vehicle.model, vehicle.variant].filter(Boolean).join(' ');
+  const subtitle = document.createElement('small');
+  subtitle.textContent = [vehicle.year, vehicle.fuel, vehicle.transmission].filter(Boolean).join(' · ');
+  info.append(title, subtitle);
+  vehicleWrap.append(thumb, info);
+  vehicleCell.append(vehicleWrap);
+  row.append(vehicleCell);
+  const salePrice = vehicle.priceValue ? Math.round(Number(vehicle.priceValue) * (100 - Number(vehicle.discountPercent || 0)) / 100) : null;
+  [vehicle.id, salePrice ? '₹' + salePrice.toLocaleString('en-IN') : vehicle.price, addedLabel, vehicle.status || 'Available', '0'].forEach(value => appendCell(row, value));
+  const detailCell = document.createElement('td');
+  const detailButton = document.createElement('button');
+  detailButton.className = 'filter-tab';
+  detailButton.textContent = 'View';
+  detailButton.dataset.openVehicle = vehicle.id;
+  detailCell.append(detailButton);
+  row.append(detailCell);
+  return row;
+}
+readStoredArray(vehicleStorageKey).forEach(vehicle => {
+  document.getElementById('inventoryRows').prepend(createVehicleRow(vehicle, 'Saved'));
+});
+const rows = [...document.querySelectorAll('#inventoryRows tr')];
+let inventoryFilter = 'all';
+function updateInventory() {
+  const query = document.getElementById('globalSearch').value.trim().toLowerCase();
+  let visible = 0;
+  rows.forEach(row => {
+    const matchesText = row.textContent.toLowerCase().includes(query);
+    const matchesFilter = inventoryFilter === 'all' || row.dataset.status === inventoryFilter;
+    row.hidden = !(matchesText && matchesFilter);
+    if (!row.hidden) visible++;
+  });
+  document.getElementById('emptyInventory').style.display = visible ? 'none' : 'block';
+}
+document.getElementById('globalSearch').addEventListener('input', updateInventory);
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  inventoryFilter = button.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(item => item.classList.toggle('active', item === button));
+  updateInventory();
+}));
+function startVehicleRegistration() {
+  const form = document.getElementById('vehicleForm');
+  form.reset();
+  selectedVehiclePhotos = [];
+  demoScanCompleted = false;
+  scanRequest++;
+  document.getElementById('vehiclePrimaryPhoto').value = '';
+  document.getElementById('vehiclePrimaryPreview').hidden = true;
+  document.getElementById('vehicleImagePrompt').textContent = 'Choose a clear front or side photo';
+  document.getElementById('vehicleImageDrop').classList.remove('has-image');
+  document.getElementById('scanVehicleBtn').disabled = true;
+  document.querySelector('[data-form-step="1"] [data-wizard-next]').disabled = true;
+  document.getElementById('vehicleScanStatus').textContent = '';
+  document.getElementById('vehicleScanStatus').className = 'scan-status';
+  document.getElementById('scanMatchTitle').textContent = 'Sample match ready';
+  document.getElementById('scanMatchMessage').textContent = 'These fields are demo values and should be checked against the vehicle.';
+  renderVehiclePhotoPreview();
+  updateVehiclePricePreview();
+  setWizardStep(1);
+  showDashboardView('register');
+}
+document.getElementById('addVehicle').addEventListener('click', startVehicleRegistration);
+document.getElementById('registerVehicleNav').addEventListener('click', event => {
+  event.preventDefault();
+  startVehicleRegistration();
+});
+document.getElementById('cancelVehicleRegistration').addEventListener('click', () => showDashboardView('inventory'));
+document.getElementById('vehicleForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (currentWizardStep !== 5) {
+    if (validateWizardStep(currentWizardStep)) setWizardStep(currentWizardStep + 1);
+    return;
+  }
+  if (!selectedVehiclePhotos.some(photo => photo.section === 'Exterior')) {
+    setWizardStep(4);
+    validateWizardStep(4);
+    return;
+  }
+  const form = event.currentTarget;
+  const priceValue = Number(form.elements.vehiclePrice.value);
+  const discountPercent = Number(form.elements.vehicleDiscount.value) || 0;
+  const make = form.elements.vehicleMake.value.trim();
+  const model = form.elements.vehicleModel.value.trim();
+  const variant = form.elements.vehicleVariant.value.trim();
+  const vehicle = {
+    id: 'NM-' + Date.now().toString().slice(-7),
+    name: [make, model, variant].filter(Boolean).join(' '),
+    make,
+    model,
+    variant,
+    year: form.elements.vehicleYear.value,
+    kilometres: form.elements.vehicleKm.value,
+    fuel: form.elements.vehicleFuel.value,
+    transmission: form.elements.vehicleTransmission.value,
+    owners: form.elements.vehicleOwners.value,
+    city: form.elements.vehicleCity.value.trim(),
+    registration: form.elements.vehicleRegistration.value.trim().toUpperCase(),
+    body: form.elements.vehicleBody.value,
+    colour: form.elements.vehicleColour.value.trim(),
+    badge: form.elements.vehicleBadge.value.trim(),
+    seats: form.elements.vehicleSeats.value,
+    engine: form.elements.vehicleEngine.value.trim(),
+    power: form.elements.vehiclePower.value.trim(),
+    torque: form.elements.vehicleTorque.value.trim(),
+    mileage: form.elements.vehicleMileage.value.trim(),
+    gears: form.elements.vehicleGears.value.trim(),
+    drive: form.elements.vehicleDrive.value.trim(),
+    tank: form.elements.vehicleTank.value.trim(),
+    boot: form.elements.vehicleBoot.value.trim(),
+    ground: form.elements.vehicleGround.value.trim(),
+    priceValue,
+    price: '₹' + priceValue.toLocaleString('en-IN'),
+    discountPercent,
+    negotiable: form.elements.vehicleNegotiable.checked,
+    features: form.elements.vehicleFeatures.value.split(/\r?\n/).map(feature => feature.trim()).filter(Boolean),
+    conditionScores: [
+      ['Exterior', form.elements.conditionExterior.value], ['Interior', form.elements.conditionInterior.value],
+      ['Engine', form.elements.conditionEngine.value], ['Tyres', form.elements.conditionTyres.value]
+    ].filter(([, score]) => score).map(([area, score]) => ({ area, score })),
+    inspection: [
+      ['Engine & transmission', form.elements.inspectionEngine.value], ['Suspension & steering', form.elements.inspectionSuspension.value],
+      ['Brakes & tyres', form.elements.inspectionBrakes.value], ['Body panels & paint', form.elements.inspectionBody.value],
+      ['Interior & electricals', form.elements.inspectionInterior.value], ['AC & cooling', form.elements.inspectionAc.value],
+      ['Documents & RC', form.elements.inspectionDocuments.value], ['Road test', form.elements.inspectionRoadTest.value]
+    ].filter(([, status]) => status).map(([area, status]) => ({ area, status })),
+    accessories: [...form.querySelectorAll('input[name="vehicleAccessories"]:checked')].map(input => input.value),
+    insurance: form.elements.vehicleInsurance.value.trim(),
+    serviceHistory: form.elements.vehicleServiceHistory.value.trim(),
+    photos: selectedVehiclePhotos,
+    status: 'Available',
+    createdAt: new Date().toISOString()
+  };
+  try {
+    const savedVehicles = readStoredArray(vehicleStorageKey);
+    localStorage.setItem(vehicleStorageKey, JSON.stringify([vehicle, ...savedVehicles]));
+  } catch (error) {
+    showToast('Vehicle was not registered: browser storage is unavailable or full.');
+    return;
+  }
+  const row = createVehicleRow(vehicle, 'Just now');
+  document.getElementById('inventoryRows').prepend(row);
+  rows.unshift(row);
+  document.getElementById('inventoryTotal').textContent = String(128 + rows.length - 5);
+  inventoryFilter = 'all';
+  document.querySelectorAll('[data-filter]').forEach(item => item.classList.toggle('active', item.dataset.filter === 'all'));
+  updateInventory();
+  form.reset();
+  selectedVehiclePhotos = [];
+  demoScanCompleted = false;
+  scanRequest++;
+  renderVehiclePhotoPreview();
+  showDashboardView('inventory');
+  showToast(vehicle.name + ' registered in this browser.');
+});
+</script>
+</body>
+</html>

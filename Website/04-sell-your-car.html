@@ -6,6 +6,7 @@
 <title>Nocturne Motors — Pre-owned cars, presented properly</title>
 <meta name="description" content="Frontend prototype of a premium used-car marketplace: buy, sell, finance, reviews and support. Sample inventory and business details.">
 <script>window.__START_ROUTE='#/sell';</script>
+<script src="intake-bridge.js"></script>
 <meta name="theme-color" content="#0E1013">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1663,15 +1664,24 @@ function bookModal(c) {
         '<label class="rad-card"><input type="radio" name="bkType" value="Test drive at showroom" checked><span><b>Test drive at showroom</b><br><span class="t-small muted">Inspect the car and take a test drive.</span></span></label>' +
         '<label class="rad-card"><input type="radio" name="bkType" value="Video walk-around"><span><b>Video walk-around</b><br><span class="t-small muted">A live video tour of the car on WhatsApp.</span></span></label>' +
       '</fieldset>' +
-      sampleNote('Demonstration only — nothing is submitted and no appointment is reserved.') +
+      sampleNote('Demonstration only — saved in this browser; nothing is sent to a server.') +
       '<button class="btn btn-primary btn-lg btn-block" type="submit">' + icon('cal', '', 18) + 'Confirm appointment</button>' +
     '</form>');
   const f = $('#bookForm', m.el); bindValidation(f);
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!validateAll(f)) return;
     const d = $('#bkDate', f), s = $('#bkSlot', f);
-    successView(f, 'Appointment request ready', 'Your ' + esc($('input[name=bkType]:checked', f).value.toLowerCase()) + ' is shown for <b>' + esc(d.options[d.selectedIndex].text) + ' at ' + esc(s.value) + '</b>. In the live site a confirmation would be sent to your mobile.', m.close);
+    const visitType = $('input[name=bkType]:checked', f).value;
+    const vehicle = c ? { listingId: c.id, make: c.brand, model: c.model, variant: c.variant, year: c.year, registration: c.rto, kilometres: c.km, fuel: c.fuel, transmission: c.trans, owners: c.owners, expectedPrice: '', listedPrice: salePrice(c) } : null;
+    const saved = await window.NocturneIntakeBridge.saveWithFeedback(f, {
+      kind: 'appointment', sourcePath: 'car-details', sourceForm: 'Car details appointment form',
+      customer: { name: $('#bkName', f).value.trim(), phone: $('#bkPhone', f).value.trim(), city: c ? c.city : '', area: '' },
+      vehicle,
+      appointment: { date: d.value, slot: s.value, mode: 'showroom', address: CONFIG.address, visitType, callbackTime: '' }
+    });
+    if (!saved) return;
+    successView(f, 'Appointment request saved', 'Your ' + esc(visitType.toLowerCase()) + ' is shown for <b>' + esc(d.options[d.selectedIndex].text) + ' at ' + esc(s.value) + '</b>. This demo request is saved in this browser.', m.close);
   });
 }
 function callModal(c) {
@@ -1681,20 +1691,28 @@ function callModal(c) {
       field('cbName', 'Full name', { rules: 'name', ac: 'name', ph: 'Your name' }) +
       field('cbPhone', 'Mobile number', { rules: 'mobile', type: 'tel', mode: 'tel', ac: 'tel', ph: '10-digit mobile number' }) +
       '<fieldset style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:8px">Best time to call</legend><div class="flex flex-wrap gap-2">' + ['Morning', 'Afternoon', 'Evening'].map((t, i) => '<label class="pill" style="cursor:pointer"><input type="radio" name="cbTime" value="' + t + '"' + (i === 0 ? ' checked' : '') + ' style="accent-color:var(--accent)">' + t + '</label>').join('') + '</div></fieldset>' +
-      sampleNote('Demonstration only — your details are not sent anywhere.') +
+      sampleNote('Demonstration only — saved in this browser; nothing is sent to a server.') +
       '<button class="btn btn-primary btn-lg btn-block" type="submit">' + icon('phone', '', 18) + 'Request call</button>' +
     '</form>');
   const f = $('#callForm', m.el); bindValidation(f);
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault(); if (!validateAll(f)) return;
-    successView(f, 'Call-back request ready', 'A team member would call <b class="tnum">' + esc($('#cbPhone', f).value) + '</b> in the ' + esc($('input[name=cbTime]:checked', f).value.toLowerCase()) + '. (Frontend demonstration — nothing was sent.)', m.close);
+    const callbackTime = $('input[name=cbTime]:checked', f).value;
+    const saved = await window.NocturneIntakeBridge.saveWithFeedback(f, {
+      kind: 'callback', sourcePath: c ? 'car-details' : 'buy', sourceForm: 'Callback request form',
+      customer: { name: $('#cbName', f).value.trim(), phone: $('#cbPhone', f).value.trim(), city: c ? c.city : '', area: '' },
+      vehicle: c ? { listingId: c.id, make: c.brand, model: c.model, variant: c.variant, year: c.year, registration: c.rto, kilometres: c.km, fuel: c.fuel, transmission: c.trans, owners: c.owners, expectedPrice: '', listedPrice: salePrice(c) } : null,
+      appointment: { date: '', slot: '', mode: '', address: '', visitType: '', callbackTime }
+    });
+    if (!saved) return;
+    successView(f, 'Call-back request saved', 'A team member would call <b class="tnum">' + esc($('#cbPhone', f).value) + '</b> in the ' + esc(callbackTime.toLowerCase()) + '. This demo request is saved in this browser.', m.close);
   });
 }
 function successView(container, title, body, close) {
   container.innerHTML = '<div style="display:grid;gap:14px;justify-items:center;text-align:center;padding:12px 0">' +
     '<span class="ico-tile" style="width:64px;height:64px;border-radius:999px;background:var(--ok-bg);color:var(--ok)">' + icon('checkC', '', 32) + '</span>' +
     '<h2 class="t-h3" id="mdl-title">' + title + '</h2><p class="muted prose-w">' + body + '</p>' +
-    '<span class="tag tag-sample">Demo · not submitted</span>' +
+    '<span class="tag tag-sample">Demo · saved in this browser</span>' +
     '<button type="button" class="btn btn-ghost" data-close>Done</button></div>';
   const b = container.querySelector('[data-close]'); b.focus();
 }
@@ -1872,7 +1890,7 @@ function drawSell() {
     b.innerHTML = '<div style="display:grid;gap:20px;justify-items:center;text-align:center;padding:16px 0">' +
       '<span class="ico-tile" style="width:72px;height:72px;border-radius:999px;background:var(--ok-bg);color:var(--ok)">' + icon('checkC', '', 36) + '</span>' +
       '<div><h2 class="t-h2">Your inspection request is ready</h2><p class="muted prose-w" style="margin:8px auto 0">Thank you, ' + esc(D.name.split(' ')[0]) + '. Here is a summary of the appointment you selected.</p></div>' +
-      '<span class="tag tag-sample">Demo reference ' + SELL.ref + ' · not submitted, no slot reserved</span>' +
+      '<span class="tag tag-sample">Demo reference ' + SELL.ref + ' · saved in this browser, no slot reserved</span>' +
       '<dl class="kv" style="width:100%;text-align:left">' +
         [['cal', 'Date', WD[dt.getDay()] + ', ' + dt.getDate() + ' ' + MO[dt.getMonth()] + ' ' + dt.getFullYear()], ['clock', 'Time', D.slot], ['camera', 'Vehicle photos', photoCount ? photoCount + ' selected (demo)' : 'Skipped (optional)'], ['pin', 'Location', D.mode === 'showroom' ? 'Showroom inspection' : 'Doorstep · ' + D.address], ['car', 'Vehicle', (SELL.manual ? D.brand + ' ' + D.model + ' ' + D.year : SELL.lookup.brand + ' ' + SELL.lookup.model + ' ' + SELL.lookup.year)], ['file', 'Registration', D.reg.toUpperCase()], ['user', 'Contact', D.mobile]].map(x => '<div><dt>' + icon(x[0], '', 16) + x[1] + '</dt><dd>' + esc(x[2]) + '</dd></div>').join('') +
       '</dl>' +
@@ -1954,7 +1972,7 @@ function drawSell() {
         '<label class="rad-card"><input type="radio" name="mode" value="doorstep"' + (D.mode === 'doorstep' ? ' checked' : '') + '><span><b>Doorstep inspection</b><br><span class="t-small muted">An inspector visits your home or office in ' + esc(D.city || state.city) + '.</span></span></label>' +
       '</fieldset>' +
       '<div id="addrBox"' + (D.mode === 'doorstep' ? '' : ' hidden') + '>' + field('address', 'Inspection address', { type: 'textarea', rules: D.mode === 'doorstep' ? 'required' : '', ph: 'House / flat, street, landmark', value: D.address }) + '</div>' +
-      sampleNote('This is a visual demonstration. Confirming will not submit your details or reserve an appointment.') +
+      sampleNote('This is a visual demonstration. Finishing saves your request in this browser; no slot is reserved.') +
       '<div class="flex flex-wrap justify-between gap-3"><button type="button" class="btn btn-ghost btn-lg" id="back3">' + icon('arrowL', '', 18) + 'Back</button><button class="btn btn-primary btn-lg" type="submit">' + icon('cal', '', 18) + 'Continue to photos</button></div></form>';
     const f = $('#s3'); bindValidation(f);
     f.addEventListener('click', e => {
@@ -1987,7 +2005,7 @@ function drawSell() {
     };
     b.innerHTML = '<form id="s4" novalidate style="display:grid;gap:24px"><div><h2 class="t-h3" style="font-size:20px">Upload vehicle photos (optional)</h2><p class="t-small muted">Add multiple photos to any section, replace or delete individual photos, or skip this step.</p></div>' +
       '<div class="photo-upload-grid">' + sections.map(([key, title, description]) => { const photos = SELL.photos[key]; return '<article class="photo-upload"><div><h3 style="font-weight:650">' + esc(title) + '</h3><p class="t-small muted">' + esc(description) + '</p></div><input class="sr-only" type="file" id="sell-photo-' + key + '" data-photo-input="' + key + '" accept="image/*" multiple aria-label="Add ' + esc(title.toLowerCase()) + ' photos"><label class="btn btn-ghost btn-sm" data-photo-label="' + key + '" for="sell-photo-' + key + '">' + icon('camera', '', 16) + (photos.length ? 'Add more photos' : 'Choose photos') + '</label><p class="t-cap muted" data-photo-count="' + key + '">' + photos.length + ' photos selected</p><div class="photo-list" data-photo-list="' + key + '" aria-live="polite">' + renderFiles(key, title) + '</div></article>'; }).join('') + '</div>' +
-      sampleNote('Photos are previewed locally for this demo only. They are not sent or saved.') +
+      sampleNote('Photos are previewed locally and saved as compressed thumbnails when you finish.') +
       '<div class="flex flex-wrap justify-between gap-3"><button type="button" class="btn btn-ghost btn-lg" id="back4">' + icon('arrowL', '', 18) + 'Back</button><div class="flex flex-wrap gap-3"><button type="button" class="btn btn-plain btn-lg" id="skipPhotos">Skip photos</button><button class="btn btn-primary btn-lg" type="submit">Finish</button></div></div></form>';
     const f = $('#s4');
     const refreshPhotoSection = (key, title) => {
@@ -2026,9 +2044,39 @@ function drawSell() {
       refreshPhotoSection(key, sections.find(section => section[0] === key)[1]);
     });
     const releasePreviews = () => Object.values(SELL.photos).forEach(photos => photos.forEach(photo => URL.revokeObjectURL(photo.url)));
-    const finish = () => { releasePreviews(); SELL.done = true; SELL.ref = 'DEMO-' + String(hashSeed(D.mobile + D.date + D.slot) % 900000 + 100000); SELL.dir = 'f'; drawSell(); scrollSell(); };
+    let finishing = false;
+    const finish = async () => {
+      if (finishing) return;
+      finishing = true;
+      saveSell();
+      const vehicle = {
+        listingId: '', make: SELL.manual ? D.brand : (SELL.lookup && SELL.lookup.brand) || '',
+        model: SELL.manual ? D.model : (SELL.lookup && SELL.lookup.model) || '',
+        variant: SELL.manual ? '' : (SELL.lookup && SELL.lookup.variant) || '',
+        year: SELL.manual ? D.year : (SELL.lookup && SELL.lookup.year) || '',
+        registration: D.reg, kilometres: D.km,
+        fuel: SELL.manual ? D.fuel : (SELL.lookup && SELL.lookup.fuel) || '',
+        transmission: SELL.manual ? D.trans : (SELL.lookup && SELL.lookup.trans) || '',
+        owners: SELL.manual ? D.owners : (SELL.lookup && SELL.lookup.owners) || '',
+        expectedPrice: D.price, listedPrice: ''
+      };
+      const photos = Object.entries(SELL.photos).flatMap(([key, files]) => files.map(photo => ({
+        section: ({ exterior: 'Exterior', interior: 'Interior', tires: 'Tires', damage: 'Damage' })[key],
+        file: photo.file
+      })));
+      const saved = await window.NocturneIntakeBridge.saveWithFeedback(f, {
+        kind: 'seller', sourcePath: 'sell', sourceForm: 'Sell your car inspection request',
+        customer: { name: D.name, phone: D.mobile, email: D.email, city: D.city, area: D.area },
+        vehicle,
+        appointment: { date: D.date, slot: D.slot, mode: D.mode, address: D.mode === 'showroom' ? CONFIG.address : D.address, visitType: 'Vehicle inspection', callbackTime: '' },
+        photos
+      });
+      if (!saved) { finishing = false; return; }
+      releasePreviews();
+      SELL.done = true; SELL.ref = 'DEMO-' + String(hashSeed(D.mobile + D.date + D.slot) % 900000 + 100000); SELL.dir = 'f'; drawSell(); scrollSell();
+    };
     $('#back4').addEventListener('click', () => { SELL.step = 3; SELL.dir = 'b'; drawSell(); scrollSell(); });
-    $('#skipPhotos').addEventListener('click', () => { releasePreviews(); SELL.photos = { exterior: [], interior: [], tires: [], damage: [] }; finish(); });
+    $('#skipPhotos').addEventListener('click', () => { SELL.photos = { exterior: [], interior: [], tires: [], damage: [] }; finish(); });
     f.addEventListener('submit', e => { e.preventDefault(); finish(); });
   }
 }
@@ -2133,7 +2181,7 @@ ROUTES.contact = {
             field('ctEmail', 'Email', { rules: 'email', type: 'email', ac: 'email', ph: 'you@example.com', cls: 'md:col-span-2' }) +
             field('ctMsg', 'Message', { type: 'textarea', rules: 'min10', ph: 'How can we help?', cls: 'md:col-span-2' }) +
           '</div>' +
-          sampleNote('Frontend demonstration — the form validates your input but does not send it anywhere.') +
+          sampleNote('Frontend demonstration — valid messages are saved in this browser and are not sent anywhere.') +
           '<div class="flex justify-end"><button class="btn btn-primary btn-lg" type="submit">' + icon('mail', '', 18) + 'Send message</button></div>' +
         '</form>' +
       '</div>' +
@@ -2148,10 +2196,16 @@ ROUTES.contact = {
   },
   mount() {
     const f = $('#contactForm'); bindValidation(f);
-    f.addEventListener('submit', e => {
+    f.addEventListener('submit', async e => {
       e.preventDefault(); if (!validateAll(f)) return;
+      const saved = await window.NocturneIntakeBridge.saveWithFeedback(f, {
+        kind: 'contact', sourcePath: 'contact', sourceForm: 'Contact us message form',
+        customer: { name: $('#ctName').value.trim(), phone: $('#ctPhone').value.trim(), email: $('#ctEmail').value.trim(), city: '', area: '' },
+        message: $('#ctMsg').value.trim()
+      });
+      if (!saved) return;
       const name = $('#ctName').value.split(' ')[0];
-      f.innerHTML = '<div style="display:grid;gap:14px;justify-items:center;text-align:center;padding:32px 8px"><span class="ico-tile" style="width:64px;height:64px;border-radius:999px;background:var(--ok-bg);color:var(--ok)">' + icon('checkC', '', 32) + '</span><h2 class="t-h3">Thanks, ' + esc(name) + '</h2><p class="muted prose-w">Your message passed validation. In the live site it would be sent to the team, who would reply by phone or email.</p><span class="tag tag-sample">Demo · not sent</span><button type="button" class="btn btn-ghost" id="ctAgain">Write another message</button></div>';
+      f.innerHTML = '<div style="display:grid;gap:14px;justify-items:center;text-align:center;padding:32px 8px"><span class="ico-tile" style="width:64px;height:64px;border-radius:999px;background:var(--ok-bg);color:var(--ok)">' + icon('checkC', '', 32) + '</span><h2 class="t-h3">Thanks, ' + esc(name) + '</h2><p class="muted prose-w">Your message is saved in this browser for the dashboard demo.</p><span class="tag tag-sample">Demo · saved locally</span><button type="button" class="btn btn-ghost" id="ctAgain">Write another message</button></div>';
       $('#ctAgain').addEventListener('click', () => router());
     });
   }

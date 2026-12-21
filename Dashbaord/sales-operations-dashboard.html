@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1013">
+<title>Sales & Operations Dashboard — Nocturne Motors</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1013;--panel:#161a1f;--panel2:#1c2128;--line:#2a3038;--ink:#f2f4f6;--muted:#9aa3ae;--accent:#ff5b2e;--accent-soft:rgba(255,91,46,.13);--green:#34d399;--green-soft:rgba(52,211,153,.12);--yellow:#fbbf24;--yellow-soft:rgba(251,191,36,.12);--blue:#60a5fa;--blue-soft:rgba(96,165,250,.12);--red:#f87171;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:#111418;padding:22px 16px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 26px}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#111418;font-size:20px;font-weight:900}.brand strong{display:block;font-size:14px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.nav-label{padding:10px 10px 7px;color:#737d88;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.nav{display:grid;gap:4px}.nav a{min-height:42px;display:flex;align-items:center;gap:11px;padding:0 11px;border:1px solid transparent;border-radius:9px;color:#b9c0c8;font-size:13px;font-weight:550}.nav a:hover,.nav a.active{background:var(--panel2);color:var(--ink)}.nav a.active{border-color:#343b44}.nav-ico{width:18px;text-align:center;color:#8f99a4;font-size:15px}.nav a.active .nav-ico{color:var(--accent)}.nav-count{margin-left:auto;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:700}.side-bottom{margin-top:auto}.user-card{display:flex;align-items:center;gap:10px;padding:12px 8px 2px;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#34302e;color:#ffb39e;font-size:12px;font-weight:750}.user-card strong{display:block;font-size:12px}.user-card small{display:block;color:var(--muted);font-size:10px}.main{min-width:0;padding:0 30px 34px}.topbar{height:74px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}.mobile-menu{display:none}.breadcrumb{font-size:12px;color:var(--muted)}.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.search{position:relative;width:min(280px,28vw)}.search input{width:100%;height:38px;padding:0 12px 0 36px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);outline:none}.search input:focus{border-color:#69727c}.search span{position:absolute;left:12px;top:8px;color:var(--muted)}.icon-btn,.btn{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 12px;color:var(--ink)}.icon-btn{width:38px;padding:0;display:grid;place-items:center;color:var(--muted)}.btn:hover,.icon-btn:hover{border-color:#626c77}.btn-primary{border-color:var(--accent);background:var(--accent);color:#101317;font-weight:750}.btn-primary:hover{background:#ff7350;border-color:#ff7350}.btn-sm{height:32px;padding:0 10px;font-size:10px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 0 20px}.eyebrow{color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.page-head h1{margin:4px 0 2px;font-size:25px;line-height:1.2;letter-spacing:-.04em}.page-head p{margin:0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}.stat{padding:17px 18px}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.stat-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--panel2);color:var(--accent);font-size:14px}.stat-value{margin-top:11px;font-size:25px;font-weight:750;letter-spacing:-.04em;line-height:1}.stat-foot{display:flex;align-items:center;gap:5px;margin-top:9px;color:var(--muted);font-size:10px}.positive{color:var(--green)}.negative{color:var(--red)}.middle-grid{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);margin-bottom:14px}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 0}.card-head h2{margin:0;font-size:13px}.card-head p{margin:3px 0 0;color:var(--muted);font-size:10px}.card-head .link{color:var(--accent);font-size:10px}.pipeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.stage{min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#13171c}.stage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:10px;font-weight:700}.stage-head span:last-child{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--panel2);color:var(--muted);font-size:9px}.stage-body{display:grid;gap:8px;align-content:start}.lead-card{padding:11px;border:1px solid #303741;border-radius:9px;background:var(--panel)}.lead-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.lead-name{font-size:11px;font-weight:700}.lead-time{color:var(--muted);font-size:9px}.lead-car{margin-top:6px;color:#ccd2d8;font-size:10px}.lead-price{margin-top:4px;color:var(--muted);font-size:9px}.lead-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.pill{padding:3px 7px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-size:8px;font-weight:700}.pill-new{background:var(--accent-soft);color:var(--accent)}.pill-qualified{background:var(--green-soft);color:var(--green)}.lead-action{height:28px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:9px}.lead-action:hover{border-color:var(--accent);color:var(--accent)}.schedule{padding:4px 18px 15px}.appointment{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #252b32}.appointment:last-child{border:0}.appt-time{font-size:11px;font-weight:700}.appt-time small{display:block;color:var(--muted);font-size:9px;font-weight:500}.appt-person{display:flex;align-items:center;gap:9px;min-width:0}.appt-person .avatar{width:30px;height:30px;font-size:10px}.appt-person strong{display:block;overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.appt-person small{display:block;color:var(--muted);font-size:9px}.appt-action{height:29px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:9px}.lower-grid{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)}.table-wrap{overflow:auto;margin-top:13px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{padding:10px 15px;background:#191e24;color:#858f9a;text-align:left;font-size:9px;letter-spacing:.08em;text-transform:uppercase}td{padding:11px 15px;border-top:1px solid var(--line);font-size:10px}tbody tr:hover{background:#1a1f25}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:700}.badge-yellow{background:var(--yellow-soft);color:var(--yellow)}.badge-blue{background:var(--blue-soft);color:var(--blue)}.badge-green{background:var(--green-soft);color:var(--green)}.due-list{display:grid;gap:8px;padding:14px 16px}.due-item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#13171c}.due-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--accent-soft);color:var(--accent)}.due-copy{min-width:0;flex:1}.due-copy strong{display:block;font-size:10px}.due-copy small{display:block;color:var(--muted);font-size:9px}.done-btn{height:28px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:9px}.done-btn:hover{border-color:var(--green);color:var(--green)}.search-empty{display:none;padding:20px;text-align:center;color:var(--muted);font-size:11px}.toast{position:fixed;right:20px;bottom:20px;z-index:30;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:#222830;color:var(--ink);box-shadow:0 14px 40px #0008;font-size:12px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:none}
+@media(max-width:1100px){.main{padding:0 20px 28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.middle-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;width:250px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:16px 0 40px #0008}.sidebar.open{transform:none}.mobile-menu{display:grid}.main{padding:0 16px 25px}.topbar{height:64px}}
+@media(max-width:600px){.main{padding:0 12px 22px}.topbar{gap:9px}.breadcrumb{display:none}.search{width:auto;flex:1}.search input{height:36px}.top-actions{gap:6px}.pipeline{grid-template-columns:1fr}.stage-body{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{padding:9px}.page-head{align-items:flex-start}.head-actions .btn:not(.btn-primary){display:none}.page-head h1{font-size:22px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.card-head{padding:14px 13px 0}.schedule{padding:4px 13px 12px}}
+[data-dashboard-view][hidden],[data-view-container][hidden]{display:none!important}.middle-grid.single-view,.lower-grid.single-view{grid-template-columns:minmax(0,1fr)}.kpi-grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);margin:0 0 14px}.kpi-chart{width:100%;height:180px}.kpi-chart text{fill:#89939f;font:10px Inter,system-ui,sans-serif}.kpi-grid .card-head{align-items:center}.kpi-legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.kpi-legend span{display:flex;align-items:center;gap:6px}.kpi-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}.kpi-dot.alt{background:#60a5fa}.kpi-note{margin:0 18px 14px;color:var(--muted);font-size:9px}.funnel{display:grid;gap:12px;padding:17px 18px 12px}.funnel-row{display:grid;grid-template-columns:78px 1fr 24px;align-items:center;gap:9px;color:var(--muted);font-size:10px}.funnel-track{height:9px;border-radius:99px;background:#262d35;overflow:hidden}.funnel-track i{height:100%;display:block;border-radius:inherit;background:var(--accent)}.funnel-row strong{text-align:right;color:var(--ink);font-size:10px}
+@media(max-width:820px){.kpi-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#view-overview" aria-label="Nocturne Motors sales home"><span class="brand-mark">N</span><span><strong>Nocturne Motors</strong><small>Sales & operations</small></span></a>
+    <div class="nav-label">Sales workspace</div>
+    <nav class="nav" aria-label="Sales navigation">
+      <a class="active" href="#view-overview"><span class="nav-ico">▦</span>KPI dashboard</a>
+      <a href="#view-buyer-leads"><span class="nav-ico">♧</span>Buyer leads<span class="nav-count" id="buyerNavCount">4</span></a>
+      <a href="#view-seller-leads"><span class="nav-ico">↗</span>Seller leads<span class="nav-count" id="sellerNavCount">1</span></a>
+      <a href="#view-callbacks"><span class="nav-ico">☎</span>Call requests<span class="nav-count" id="callbackNavCount">1</span></a>
+      <a href="#view-appointments"><span class="nav-ico">▣</span>Appointments<span class="nav-count">9</span></a>
+      <a href="#view-inspections"><span class="nav-ico">⌕</span>Inspection requests<span class="nav-count">6</span></a>
+      <a href="#view-contacts"><span class="nav-ico">✉</span>Contact messages<span class="nav-count" id="salesContactNavCount">1</span></a>
+      <a href="#view-followups"><span class="nav-ico">◷</span>Follow-ups</a>
+    </nav>
+    <div class="side-bottom">
+      <a class="nav" href="admin-dashboard.html#view-overview" style="display:flex"><span class="nav-ico">⇄</span><span style="font-size:12px">Dealer admin</span></a>
+      <div class="user-card"><span class="avatar">RK</span><span><strong>Riya Kapoor</strong><small>Sales advisor</small></span></div>
+    </div>
+  </aside>
+  <main class="main" id="overview">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> Sales & operations</div>
+      <div class="top-actions">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="leadSearch" type="search" placeholder="Search leads..." aria-label="Search leads"></label>
+        <button class="icon-btn" id="noticeBtn" aria-label="Notifications">♢</button>
+        <button class="icon-btn" id="helpBtn" aria-label="Help">?</button>
+      </div>
+    </header>
+    <section class="page-head" data-dashboard-view="overview">
+      <div><div class="eyebrow">Sunday, 20 December 2026</div><h1>Sales KPI dashboard</h1><p>Lead activity, appointments and conversion performance at a glance.</p></div>
+      <div class="head-actions"><button class="btn" id="scheduleBtn">＋ Schedule visit</button><button class="btn btn-primary" id="newLeadBtn">＋ Add lead</button></div>
+    </section>
+    <section class="grid stats" aria-label="Sales summary" data-dashboard-view="overview">
+      <article class="card stat"><div class="stat-top"><span>New enquiries</span><span class="stat-icon">♧</span></div><div class="stat-value">18</div><div class="stat-foot"><span class="positive">+5</span><span>since yesterday</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Follow-ups due</span><span class="stat-icon">◷</span></div><div class="stat-value" id="followupCount">7</div><div class="stat-foot"><span class="negative">3 overdue</span><span>need attention</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Appointments today</span><span class="stat-icon">▣</span></div><div class="stat-value">9</div><div class="stat-foot"><span class="positive">6 confirmed</span><span>· 3 pending</span></div></article>
+      <article class="card stat"><div class="stat-top"><span>Conversion rate</span><span class="stat-icon">↗</span></div><div class="stat-value">24%</div><div class="stat-foot"><span class="positive">↗ 3.1%</span><span>this month</span></div></article>
+    </section>
+    <section class="grid kpi-grid" aria-label="Sales performance charts" data-dashboard-view="overview">
+      <article class="card">
+        <div class="card-head"><div><h2>Enquiries & appointments</h2><p>Monthly activity trend</p></div><div class="kpi-legend"><span><i class="kpi-dot"></i>Enquiries</span><span><i class="kpi-dot alt"></i>Appointments</span></div></div>
+        <div style="padding:12px 15px 8px">
+          <svg class="kpi-chart" viewBox="0 0 680 195" role="img" aria-label="Illustrative trend of enquiries and appointments over the last six months">
+            <line class="grid-line" x1="42" y1="24" x2="660" y2="24"/><line class="grid-line" x1="42" y1="68" x2="660" y2="68"/><line class="grid-line" x1="42" y1="112" x2="660" y2="112"/><line class="grid-line" x1="42" y1="156" x2="660" y2="156"/>
+            <text x="8" y="27">80</text><text x="8" y="71">60</text><text x="8" y="115">40</text><text x="8" y="159">20</text>
+            <path d="M50 119 L170 104 L290 112 L410 76 L530 87 L650 48" fill="none" stroke="#ff5b2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 151 L170 143 L290 147 L410 130 L530 136 L650 117" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="45" y="187">Jul</text><text x="165" y="187">Aug</text><text x="285" y="187">Sep</text><text x="405" y="187">Oct</text><text x="525" y="187">Nov</text><text x="645" y="187">Dec</text>
+          </svg>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Lead conversion funnel</h2><p>Illustrative monthly progress by stage</p></div></div>
+        <div class="funnel">
+          <div class="funnel-row"><span>New leads</span><div class="funnel-track"><i style="width:100%"></i></div><strong>64</strong></div>
+          <div class="funnel-row"><span>Contacted</span><div class="funnel-track"><i style="width:72%"></i></div><strong>46</strong></div>
+          <div class="funnel-row"><span>Qualified</span><div class="funnel-track"><i style="width:48%"></i></div><strong>31</strong></div>
+          <div class="funnel-row"><span>Visit booked</span><div class="funnel-track"><i style="width:31%"></i></div><strong>20</strong></div>
+          <div class="funnel-row"><span>Won</span><div class="funnel-track"><i style="width:14%"></i></div><strong>9</strong></div>
+        </div>
+        <p class="kpi-note">Sample figures for the standalone dashboard demo.</p>
+      </article>
+    </section>
+    <section class="grid middle-grid" data-view-container>
+      <article class="card" id="buyer-leads" data-dashboard-view="buyer-leads">
+        <div class="card-head"><div><h2>Buyer enquiry pipeline</h2><p>Website and showroom interest in listed vehicles</p></div><a class="link" href="admin-dashboard.html#inventory">Inventory overview →</a></div>
+        <div class="pipeline">
+          <section class="stage" data-column="new"><div class="stage-head"><span>New</span><span data-count>2</span></div><div class="stage-body">
+            <article class="lead-card" data-lead data-stage="new"><div class="lead-top"><span class="lead-name">Priya Sharma</span><span class="lead-time">8m</span></div><div class="lead-car">Hyundai Creta SX(O) · 2021</div><div class="lead-price">Budget up to ₹15L · Mumbai</div><div class="lead-footer"><span class="pill pill-new">Website</span><button class="lead-action" data-lead-detail="SAMPLE-BUY-101">Details</button><button class="lead-action" data-advance>Mark contacted</button></div></article>
+            <article class="lead-card" data-lead data-stage="new"><div class="lead-top"><span class="lead-name">Arjun Nair</span><span class="lead-time">25m</span></div><div class="lead-car">Tata Nexon XZA+ · 2023</div><div class="lead-price">Budget up to ₹12L · Pune</div><div class="lead-footer"><span class="pill pill-new">Call request</span><button class="lead-action" data-lead-detail="SAMPLE-CALL-103">Details</button><button class="lead-action" data-advance>Mark contacted</button></div></article>
+          </div></section>
+          <section class="stage" data-column="contacted"><div class="stage-head"><span>Contacted</span><span data-count>1</span></div><div class="stage-body">
+            <article class="lead-card" data-lead data-stage="contacted"><div class="lead-top"><span class="lead-name">Rahul Mehta</span><span class="lead-time">1h</span></div><div class="lead-car">Maruti Baleno Alpha · 2022</div><div class="lead-price">Budget up to ₹9L · Mumbai</div><div class="lead-footer"><span class="pill">WhatsApp</span><button class="lead-action" data-lead-detail="SAMPLE-BUY-105">Details</button><button class="lead-action" data-advance>Qualify lead</button></div></article>
+          </div></section>
+          <section class="stage" data-column="qualified"><div class="stage-head"><span>Qualified</span><span data-count>1</span></div><div class="stage-body">
+            <article class="lead-card" data-lead data-stage="qualified"><div class="lead-top"><span class="lead-name">Meera Iyer</span><span class="lead-time">Today</span></div><div class="lead-car">Kia Seltos HTX · 2022</div><div class="lead-price">Visit booked · Chennai</div><div class="lead-footer"><span class="pill pill-qualified">Appointment</span><button class="lead-action" data-lead-detail="SAMPLE-BUY-106">Details</button><button class="lead-action" data-advance>Mark won</button></div></article>
+          </div></section>
+        </div>
+      </article>
+      <article class="card" id="appointments" data-dashboard-view="appointments">
+        <div class="card-head"><div><h2>Today's appointments</h2><p>Upcoming customer visits</p></div><button class="icon-btn" id="allAppointments" aria-label="View all appointments">···</button></div>
+        <div class="schedule">
+          <div class="appointment"><div class="appt-time">10:30<small>AM</small></div><div class="appt-person"><span class="avatar">PS</span><span><strong>Priya Sharma</strong><small>Creta · Showroom</small></span></div><button class="appt-action" data-lead-detail="SAMPLE-BUY-101">Details</button></div>
+          <div class="appointment"><div class="appt-time">12:00<small>PM</small></div><div class="appt-person"><span class="avatar">RM</span><span><strong>Rahul Mehta</strong><small>Baleno · Test drive</small></span></div><button class="appt-action" data-lead-detail="SAMPLE-BUY-105">Details</button></div>
+          <div class="appointment"><div class="appt-time">02:30<small>PM</small></div><div class="appt-person"><span class="avatar">MI</span><span><strong>Meera Iyer</strong><small>Seltos · Doorstep</small></span></div><button class="appt-action" data-lead-detail="SAMPLE-BUY-106">Details</button></div>
+          <div class="appointment"><div class="appt-time">04:00<small>PM</small></div><div class="appt-person"><span class="avatar">AK</span><span><strong>Aditya Kulkarni</strong><small>Nexon · Showroom</small></span></div><button class="appt-action" data-lead-detail="SAMPLE-BUY-107">Details</button></div>
+        </div>
+        <div class="table-wrap" style="padding:0 18px 16px"><table><thead><tr><th>Website appointment</th><th>Vehicle</th><th>Date / time</th><th>Type</th><th></th></tr></thead><tbody id="appointmentRequestRows"></tbody></table><div class="search-empty" id="emptyAppointmentRequests">No website appointment requests yet.</div></div>
+      </article>
+    </section>
+    <section class="grid lower-grid" data-view-container>
+      <article class="card" id="inspections" data-dashboard-view="inspections">
+        <div class="card-head"><div><h2>Inspection requests</h2><p>Vehicle checks that need coordination</p></div><span class="badge badge-yellow">6 pending</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Vehicle</th><th>Preferred slot</th><th>Type</th><th>Status</th></tr></thead><tbody id="inspectionRows">
+          <tr><td>Sameer Shah</td><td>Honda City · 2020</td><td>Today · 3:30 PM</td><td>Doorstep</td><td><span class="badge badge-yellow">Assign inspector</span></td></tr>
+          <tr><td>Neha Desai</td><td>Volkswagen Virtus · 2023</td><td>Tomorrow · 11 AM</td><td>Showroom</td><td><span class="badge badge-blue">Confirmed</span></td></tr>
+          <tr><td>Karan Verma</td><td>Mahindra Thar · 2021</td><td>Tomorrow · 2 PM</td><td>Doorstep</td><td><span class="badge badge-yellow">Needs call</span></td></tr>
+        </tbody></table></div>
+      </article>
+      <article class="card" id="followups" data-dashboard-view="followups">
+        <div class="card-head"><div><h2>Follow-ups due</h2><p>Keep warm leads moving</p></div><span class="badge badge-blue">Today</span></div>
+        <div class="due-list" id="dueList">
+          <div class="due-item"><span class="due-icon">☎</span><span class="due-copy"><strong>Vikram Joshi</strong><small>Call about Honda City · 10:15 AM</small></span><button class="done-btn" data-done>Done</button></div>
+          <div class="due-item"><span class="due-icon">▣</span><span class="due-copy"><strong>Ananya Rao</strong><small>Send finance details · 11:00 AM</small></span><button class="done-btn" data-done>Done</button></div>
+          <div class="due-item"><span class="due-icon">↗</span><span class="due-copy"><strong>Dev Patel</strong><small>Confirm second visit · 1:30 PM</small></span><button class="done-btn" data-done>Done</button></div>
+        </div>
+      </article>
+    </section>
+    <section class="card" id="seller-leads" style="margin-top:14px" data-dashboard-view="seller-leads">
+      <div class="card-head"><div><h2>Seller leads</h2><p>Vehicle, location and inspection details from the sell-your-car form</p></div><span class="badge badge-blue">Website form</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Seller</th><th>Vehicle</th><th>Registration</th><th>Expected price</th><th>Inspection</th><th>Contact</th><th></th></tr></thead><tbody id="sellerLeadRows"></tbody></table><div class="search-empty" id="emptySellerLeads">No seller requests yet.</div></div>
+    </section>
+    <section class="grid lower-grid" style="margin-top:14px" data-view-container>
+      <article class="card" id="callbacks" data-dashboard-view="callbacks">
+        <div class="card-head"><div><h2>Call-back requests</h2><p>Customers asking for a call about a vehicle or service</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Vehicle / topic</th><th>Best time</th><th>Phone</th><th></th></tr></thead><tbody id="callbackRows"></tbody></table><div class="search-empty" id="emptyCallbacks">No call-back requests yet.</div></div>
+      </article>
+      <article class="card" id="contact-inbox" data-dashboard-view="contacts">
+        <div class="card-head"><div><h2>Contact messages</h2><p>Questions submitted from Contact us</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Message</th><th>Phone / email</th><th></th></tr></thead><tbody id="salesContactRows"></tbody></table><div class="search-empty" id="emptySalesContacts">No contact messages yet.</div></div>
+      </article>
+    </section>
+    <section class="card" style="margin-top:14px" data-dashboard-view="buyer-leads">
+      <div class="card-head"><div><h2>Buyer website requests</h2><p>Appointments and enquiries tied to listed cars</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Vehicle</th><th>Visit type</th><th>Preferred date / time</th><th>Phone</th><th></th></tr></thead><tbody id="buyerLeadRows"></tbody></table><div class="search-empty" id="emptyBuyerLeads">No buyer requests yet.</div></div>
+    </section>
+    <p style="margin:18px 0 0;text-align:center;color:#69737e;font-size:10px">Independent dashboard demo · Sample requests plus website entries saved in this browser · No backend is connected</p>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="leadDetailsDialog" style="width:min(620px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:0;border:1px solid #303741;border-radius:14px;background:#1b2026;color:#edf0f3">
+  <div class="card-head" style="position:sticky;top:0;padding:16px;background:#1b2026;border-bottom:1px solid #303741;z-index:1"><h2 id="leadDetailsTitle">Lead details</h2><button class="icon-btn" type="button" data-close-lead aria-label="Close lead details">×</button></div>
+  <div id="leadDetailsBody" style="display:grid;gap:14px;padding:18px"></div>
+</dialog>
+<script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+const viewLabels = { overview: 'KPI dashboard', 'buyer-leads': 'Buyer leads', 'seller-leads': 'Seller leads', callbacks: 'Call requests', appointments: 'Appointments', inspections: 'Inspection requests', contacts: 'Contact messages', followups: 'Follow-ups' };
+function showDashboardView(view, updateHash = true) {
+  if (!(view in viewLabels)) view = 'overview';
+  document.querySelectorAll('[data-dashboard-view]').forEach(section => {
+    section.hidden = section.dataset.dashboardView !== view;
+  });
+  document.querySelectorAll('[data-view-container]').forEach(container => {
+    const views = [...container.children].filter(child => child.hasAttribute('data-dashboard-view'));
+    const visible = views.filter(child => !child.hidden);
+    container.hidden = visible.length === 0;
+    container.classList.toggle('single-view', visible.length === 1);
+  });
+  document.querySelectorAll('.sidebar .nav a[href^="#view-"]').forEach(link => {
+    link.classList.toggle('active', link.hash === '#view-' + view);
+  });
+  document.querySelector('.breadcrumb').textContent = 'Workspace / ' + viewLabels[view];
+  if (updateHash && location.hash !== '#view-' + view) history.replaceState(null, '', '#view-' + view);
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.sidebar .nav a[href^="#view-"]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  showDashboardView(link.hash.slice('#view-'.length));
+}));
+window.addEventListener('hashchange', () => showDashboardView(location.hash.slice('#view-'.length), false));
+showDashboardView(location.hash.slice('#view-'.length), false);
+document.getElementById('noticeBtn').addEventListener('click', () => showToast('No urgent alerts. You are up to date.'));
+document.getElementById('helpBtn').addEventListener('click', () => showToast('Help center is a demo placeholder.'));
+document.getElementById('scheduleBtn').addEventListener('click', () => showToast('Scheduling is a visual demo; no appointment is reserved.'));
+document.getElementById('newLeadBtn').addEventListener('click', () => showToast('Lead creation is not connected in this demo.'));
+document.getElementById('allAppointments').addEventListener('click', () => showToast('Showing today’s appointments only.'));
+const storageKey = 'nocturne.dashboard.intakes.v1';
+let storageWarningShown = false;
+function readStoredIntakes() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return [];
+    const values = JSON.parse(raw);
+    if (!Array.isArray(values)) throw new Error('Stored dashboard submissions must be an array.');
+    return values;
+  } catch (error) {
+    if (!storageWarningShown) {
+      storageWarningShown = true;
+      showToast('Browser storage is unavailable or invalid. Serve Website and Dashbaord from the same local origin to share submissions.');
+    }
+    return [];
+  }
+}
+const sampleIntakes = [
+  { id: 'SAMPLE-BUY-101', kind: 'buyer', sourcePath: 'buy', sourceForm: 'Car appointment · test drive', createdAt: '2026-12-20T08:20:00.000Z', status: 'New', customer: { name: 'Priya Sharma', phone: '+91 98765 43210', email: 'priya.sharma@example.com', city: 'Mumbai', area: 'Andheri West' }, vehicle: { listingId: 'hyundai-creta-sxo-2021', make: 'Hyundai', model: 'Creta', variant: 'SX(O) 1.5 CRDi AT', year: 2021, kilometres: 38500, fuel: 'Diesel', transmission: 'Automatic', owners: 1, listedPrice: '₹14.18 Lakh' }, appointment: { date: '2026-12-22', slot: '11:30 AM', visitType: 'Test drive at showroom' }, photos: [], isSample: true },
+  { id: 'SAMPLE-SELL-102', kind: 'seller', sourcePath: 'sell', sourceForm: 'Sell your car · inspection request', createdAt: '2026-12-20T07:45:00.000Z', status: 'New', customer: { name: 'Sameer Shah', phone: '+91 98200 11223', email: 'sameer.shah@example.com', city: 'Mumbai', area: 'Bandra West' }, vehicle: { make: 'Honda', model: 'City', variant: 'VX CVT', year: 2020, registration: 'MH 02 AB 2468', kilometres: 41800, fuel: 'Petrol', transmission: 'Automatic', owners: 1, expectedPrice: '₹10,50,000' }, appointment: { date: '2026-12-23', slot: '2:30 PM', mode: 'Doorstep inspection', address: 'Bandra West, Mumbai' }, photos: [], isSample: true },
+  { id: 'SAMPLE-CALL-103', kind: 'callback', sourcePath: 'car-details', sourceForm: 'Request a call back', createdAt: '2026-12-20T06:55:00.000Z', status: 'New', customer: { name: 'Arjun Nair', phone: '+91 98220 33445', email: '', city: 'Pune', area: '' }, vehicle: { listingId: 'tata-nexon-xzaplus-2023', make: 'Tata', model: 'Nexon', variant: 'XZA+ 1.2 Revotron AMT', year: 2023, listedPrice: '₹10.90 Lakh' }, appointment: { callbackTime: 'Afternoon' }, photos: [], isSample: true },
+  { id: 'SAMPLE-CONTACT-104', kind: 'contact', sourcePath: 'contact', sourceForm: 'Contact us · message', createdAt: '2026-12-20T05:30:00.000Z', status: 'New', customer: { name: 'Meera Iyer', phone: '+91 98400 77889', email: 'meera.iyer@example.com', city: 'Chennai', area: '' }, message: 'Could you share the inspection report and available finance options for the Seltos?', photos: [], isSample: true },
+  { id: 'SAMPLE-BUY-105', kind: 'buyer', sourcePath: 'buy', sourceForm: 'Car appointment · test drive', createdAt: '2026-12-19T09:10:00.000Z', status: 'Contacted', customer: { name: 'Rahul Mehta', phone: '+91 98920 55667', email: '', city: 'Mumbai', area: 'Powai' }, vehicle: { listingId: 'maruti-baleno-alpha-2022', make: 'Maruti Suzuki', model: 'Baleno', variant: 'Alpha 1.2 AGS', year: 2022, listedPrice: '₹8.45 Lakh' }, appointment: { date: '2026-12-21', slot: '12:00 PM', visitType: 'Test drive at showroom' }, photos: [], isSample: true },
+  { id: 'SAMPLE-BUY-106', kind: 'buyer', sourcePath: 'buy', sourceForm: 'Car appointment · video walk-around', createdAt: '2026-12-19T07:20:00.000Z', status: 'Qualified', customer: { name: 'Meera Iyer', phone: '+91 98400 77889', email: 'meera.iyer@example.com', city: 'Chennai', area: 'Adyar' }, vehicle: { listingId: 'kia-seltos-htx-2022', make: 'Kia', model: 'Seltos', variant: 'HTX 1.5 IVT', year: 2022, listedPrice: '₹14.60 Lakh' }, appointment: { date: '2026-12-20', slot: '2:30 PM', visitType: 'Video walk-around' }, photos: [], isSample: true },
+  { id: 'SAMPLE-BUY-107', kind: 'buyer', sourcePath: 'buy', sourceForm: 'Car appointment · test drive', createdAt: '2026-12-19T06:40:00.000Z', status: 'Appointment booked', customer: { name: 'Aditya Kulkarni', phone: '+91 98900 12345', email: '', city: 'Pune', area: 'Kothrud' }, vehicle: { listingId: 'tata-nexon-xzaplus-2023', make: 'Tata', model: 'Nexon', variant: 'XZA+ 1.2 Revotron AMT', year: 2023, listedPrice: '₹10.90 Lakh' }, appointment: { date: '2026-12-20', slot: '4:00 PM', visitType: 'Test drive at showroom' }, photos: [], isSample: true }
+];
+let intakes = [];
+function labelFor(record) {
+  return ({ buyer: 'Buyer lead', seller: 'Seller lead', callback: 'Call-back request', appointment: 'Appointment request', contact: 'Contact message' })[record.kind] || 'Website request';
+}
+function carFor(record) {
+  const car = record.vehicle;
+  return car ? [car.year, car.make, car.model, car.variant].filter(Boolean).join(' ') : '—';
+}
+function fmtDate(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+}
+function addRowCell(row, value) {
+  const cell = document.createElement('td');
+  cell.textContent = value || '—';
+  row.append(cell);
+}
+function addDetailsButton(row, record) {
+  const cell = document.createElement('td');
+  const button = document.createElement('button');
+  button.className = 'appt-action';
+  button.textContent = 'Details';
+  button.dataset.leadDetail = record.id;
+  cell.append(button);
+  row.append(cell);
+}
+function populateRows(id, records, emptyId, fill) {
+  const body = document.getElementById(id);
+  body.replaceChildren();
+  records.forEach(record => {
+    const row = document.createElement('tr');
+    row.dataset.intakeRow = '';
+    fill(row, record);
+    addDetailsButton(row, record);
+    body.append(row);
+  });
+  document.getElementById(emptyId).style.display = records.length ? 'none' : 'block';
+}
+let buyerRecords = [];
+let sellerRecords = [];
+let callbackRecords = [];
+let contactRecords = [];
+let appointmentRecords = [];
+function refreshIntakes() {
+  intakes = [...readStoredIntakes(), ...sampleIntakes].sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+  buyerRecords = intakes.filter(record => record.kind === 'buyer' || (record.kind === 'appointment' && record.sourcePath !== 'sell'));
+  sellerRecords = intakes.filter(record => record.kind === 'seller');
+  callbackRecords = intakes.filter(record => record.kind === 'callback');
+  contactRecords = intakes.filter(record => record.kind === 'contact');
+  appointmentRecords = intakes.filter(record => record.appointment && (record.appointment.date || record.appointment.slot));
+  populateRows('buyerLeadRows', buyerRecords, 'emptyBuyerLeads', (row, record) => {
+    addRowCell(row, record.customer && record.customer.name);
+    addRowCell(row, carFor(record));
+    addRowCell(row, record.appointment && record.appointment.visitType);
+    addRowCell(row, [record.appointment && record.appointment.date, record.appointment && record.appointment.slot].filter(Boolean).join(' · '));
+    addRowCell(row, record.customer && record.customer.phone);
+  });
+  populateRows('sellerLeadRows', sellerRecords, 'emptySellerLeads', (row, record) => {
+    addRowCell(row, record.customer && record.customer.name);
+    addRowCell(row, carFor(record));
+    addRowCell(row, record.vehicle && record.vehicle.registration);
+    addRowCell(row, record.vehicle && record.vehicle.expectedPrice);
+    addRowCell(row, [record.appointment && record.appointment.date, record.appointment && record.appointment.slot, record.appointment && record.appointment.mode].filter(Boolean).join(' · '));
+    addRowCell(row, record.customer && record.customer.phone);
+  });
+  populateRows('callbackRows', callbackRecords, 'emptyCallbacks', (row, record) => {
+    addRowCell(row, record.customer && record.customer.name);
+    addRowCell(row, carFor(record) === '—' ? record.sourceForm : carFor(record));
+    addRowCell(row, record.appointment && record.appointment.callbackTime);
+    addRowCell(row, record.customer && record.customer.phone);
+  });
+  populateRows('salesContactRows', contactRecords, 'emptySalesContacts', (row, record) => {
+    addRowCell(row, record.customer && record.customer.name);
+    addRowCell(row, record.message);
+    addRowCell(row, [record.customer && record.customer.phone, record.customer && record.customer.email].filter(Boolean).join(' · '));
+  });
+  populateRows('appointmentRequestRows', appointmentRecords, 'emptyAppointmentRequests', (row, record) => {
+    addRowCell(row, record.customer && record.customer.name);
+    addRowCell(row, carFor(record));
+    addRowCell(row, [record.appointment && record.appointment.date, record.appointment && record.appointment.slot].filter(Boolean).join(' · '));
+    addRowCell(row, record.appointment && (record.appointment.visitType || record.appointment.mode));
+  });
+  document.getElementById('buyerNavCount').textContent = String(buyerRecords.length);
+  document.getElementById('sellerNavCount').textContent = String(sellerRecords.length);
+  document.getElementById('callbackNavCount').textContent = String(callbackRecords.length);
+  document.getElementById('salesContactNavCount').textContent = String(contactRecords.length);
+}
+refreshIntakes();
+window.addEventListener('storage', event => {
+  if (event.key === storageKey) refreshIntakes();
+});
+const stages = ['new', 'contacted', 'qualified'];
+const stageLabels = { contacted: 'Qualify lead', qualified: 'Mark won' };
+function updateStageCounts() {
+  document.querySelectorAll('[data-column]').forEach(column => {
+    column.querySelector('[data-count]').textContent = String(column.querySelectorAll('[data-lead]').length);
+  });
+}
+document.querySelectorAll('[data-advance]').forEach(button => button.addEventListener('click', () => {
+  const card = button.closest('[data-lead]');
+  const currentIndex = stages.indexOf(card.dataset.stage);
+  if (currentIndex === -1 || currentIndex === stages.length - 1) {
+    card.remove();
+    showToast('Lead marked as won in this demo.');
+    updateStageCounts();
+    return;
+  }
+  const nextStage = stages[currentIndex + 1];
+  document.querySelector('[data-column="' + nextStage + '"] .stage-body').append(card);
+  card.dataset.stage = nextStage;
+  button.textContent = stageLabels[nextStage];
+  const pill = card.querySelector('.pill');
+  pill.className = 'pill' + (nextStage === 'qualified' ? ' pill-qualified' : '');
+  pill.textContent = nextStage === 'qualified' ? 'Appointment' : 'Contacted';
+  updateStageCounts();
+  showToast('Lead moved to ' + nextStage + '.');
+}));
+document.getElementById('leadSearch').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  document.querySelectorAll('[data-lead], [data-intake-row]').forEach(card => {
+    card.hidden = !card.textContent.toLowerCase().includes(query);
+  });
+});
+document.querySelectorAll('[data-done]').forEach(button => button.addEventListener('click', () => {
+  const item = button.closest('.due-item');
+  item.style.opacity = '.45';
+  button.textContent = 'Done';
+  button.disabled = true;
+  const count = document.getElementById('followupCount');
+  count.textContent = String(Math.max(0, Number(count.textContent) - 1));
+  showToast('Follow-up marked complete.');
+}));
+const leadDialog = document.getElementById('leadDetailsDialog');
+function detailPair(container, label, value) {
+  if (!value) return;
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;grid-template-columns:130px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #303741';
+  const key = document.createElement('strong');
+  key.style.cssText = 'color:#9aa3ad;font-size:11px;font-weight:500';
+  key.textContent = label;
+  const content = document.createElement('span');
+  content.style.cssText = 'font-size:11px;overflow-wrap:anywhere';
+  content.textContent = value;
+  row.append(key, content);
+  container.append(row);
+}
+function showLeadDetails(record) {
+  if (!record) return;
+  document.getElementById('leadDetailsTitle').textContent = labelFor(record) + ' · ' + record.id;
+  const body = document.getElementById('leadDetailsBody');
+  body.replaceChildren();
+  const details = document.createElement('div');
+  detailPair(details, 'Source form', record.sourceForm);
+  detailPair(details, 'Path', record.sourcePath === 'sell' ? 'Sell your car' : record.sourcePath === 'contact' ? 'Contact us' : 'Buy a car');
+  detailPair(details, 'Received', fmtDate(record.createdAt));
+  detailPair(details, 'Status', record.status || 'New');
+  detailPair(details, 'Customer', record.customer && record.customer.name);
+  detailPair(details, 'Phone', record.customer && record.customer.phone);
+  detailPair(details, 'Email', record.customer && record.customer.email);
+  detailPair(details, 'City / area', [record.customer && record.customer.city, record.customer && record.customer.area].filter(Boolean).join(' · '));
+  detailPair(details, 'Message', record.message);
+  if (record.vehicle) {
+    detailPair(details, 'Vehicle', carFor(record));
+    detailPair(details, 'Registration', record.vehicle.registration);
+    detailPair(details, 'Kilometres', record.vehicle.kilometres);
+    detailPair(details, 'Fuel / transmission', [record.vehicle.fuel, record.vehicle.transmission].filter(Boolean).join(' · '));
+    detailPair(details, 'Ownership', record.vehicle.owners && record.vehicle.owners + ' owner(s)');
+    detailPair(details, 'Price', record.vehicle.expectedPrice || record.vehicle.listedPrice);
+    if (record.vehicle.listingId && /^[a-z0-9-]+$/i.test(record.vehicle.listingId)) {
+      const link = document.createElement('a');
+      link.href = '../Website/03-car-details.html#/car/' + record.vehicle.listingId;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'btn btn-sm';
+      link.style.cssText = 'display:inline-flex;align-items:center;margin-top:10px';
+      link.textContent = 'Open full vehicle listing';
+      body.append(link);
+    }
+  }
+  if (record.appointment) {
+    detailPair(details, 'Appointment date', record.appointment.date);
+    detailPair(details, 'Time slot', record.appointment.slot);
+    detailPair(details, 'Visit / inspection', record.appointment.visitType || record.appointment.mode);
+    detailPair(details, 'Best time to call', record.appointment.callbackTime);
+    detailPair(details, 'Address', record.appointment.address);
+  }
+  body.append(details);
+  const phone = record.customer && String(record.customer.phone || '').replace(/[^\d+]/g, '');
+  if (phone) {
+    const call = document.createElement('a');
+    call.href = 'tel:' + phone;
+    call.className = 'btn btn-primary btn-sm';
+    call.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:max-content';
+    call.textContent = 'Call customer';
+    body.append(call);
+  }
+  const photos = Array.isArray(record.photos) ? record.photos.filter(photo => photo && /^data:image\/(jpeg|png|webp);base64,/i.test(photo.dataUrl || '')) : [];
+  if (photos.length) {
+    const gallery = document.createElement('div');
+    gallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px';
+    photos.forEach(photo => {
+      const figure = document.createElement('figure');
+      figure.style.cssText = 'margin:0;border:1px solid #303741;border-radius:8px;overflow:hidden;background:#13171c';
+      const image = document.createElement('img');
+      image.src = photo.dataUrl;
+      image.alt = (photo.section || 'Vehicle') + ' photo: ' + (photo.name || 'uploaded');
+      image.style.cssText = 'width:100%;height:90px;object-fit:cover';
+      const caption = document.createElement('figcaption');
+      caption.style.cssText = 'padding:6px;color:#9aa3ad;font-size:9px';
+      caption.textContent = (photo.section || 'Vehicle') + ' · ' + (photo.name || '');
+      figure.append(image, caption);
+      gallery.append(figure);
+    });
+    body.append(gallery);
+  } else if (record.kind === 'seller') {
+    const note = document.createElement('p');
+    note.style.color = '#9aa3ad';
+    note.textContent = 'No photos were included with this request.';
+    body.append(note);
+  }
+  leadDialog.showModal();
+}
+document.body.addEventListener('click', event => {
+  const button = event.target.closest('[data-lead-detail]');
+  if (!button) return;
+  showLeadDetails(intakes.find(record => record.id === button.dataset.leadDetail));
+});
+leadDialog.querySelector('[data-close-lead]').addEventListener('click', () => leadDialog.close());
+</script>
+</body>
+</html>
